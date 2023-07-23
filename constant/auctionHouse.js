@@ -1,0 +1,2 @@
+export const AUCTION_OWNER_ADDRESS =
+  "EnyQ2ngSxWQiQLpHQQQ9WgPwGK7NwjM7wdxPD6kiCKR6";
