@@ -9,12 +9,24 @@ import "../styles/responsive.css";
 import "../styles/custom.css";
 import "../styles/nice-select.css";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Layout from "../components/Layout";
 import ThemeContext from "../context/Theme/ThemeContext";
 import { ThirdwebProvider } from "@thirdweb-dev/react/solana";
 import { DESIRED_NETWROK } from "../constant/network";
 import MetaplexProvider from "../metaplex/MetaPlexProvider";
+import {
+  BraveWalletAdapter,
+  CoinbaseWalletAdapter,
+  ExodusWalletAdapter,
+  LedgerWalletAdapter,
+  MathWalletAdapter,
+  PhantomWalletAdapter,
+  SlopeWalletAdapter,
+  SolflareWalletAdapter,
+  SolletExtensionWalletAdapter,
+  SolongWalletAdapter,
+} from "@solana/wallet-adapter-wallets";
 
 function MyApp({ Component, pageProps }) {
   const [DarkTheme, setDarkTheme] = useState(false);
@@ -28,10 +40,30 @@ function MyApp({ Component, pageProps }) {
     }
   }, []);
 
+  const wallets = useMemo(
+    () => [
+      new PhantomWalletAdapter(),
+      new CoinbaseWalletAdapter(),
+      new SolflareWalletAdapter(),
+      new BraveWalletAdapter(),
+      new SlopeWalletAdapter(),
+      new ExodusWalletAdapter(),
+      new LedgerWalletAdapter(),
+      new SolletExtensionWalletAdapter(),
+      new MathWalletAdapter(),
+      new SolongWalletAdapter(),
+    ],
+    []
+  );
+
   return (
     <>
       <ThemeContext.Provider value={{ DarkTheme, setDarkTheme }}>
-        <ThirdwebProvider network={DESIRED_NETWROK}>
+        <ThirdwebProvider
+          autoConnect
+          wallets={wallets}
+          network={DESIRED_NETWROK}
+        >
           <MetaplexProvider>
             <Layout>
               <Component {...pageProps} />
