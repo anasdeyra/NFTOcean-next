@@ -27,6 +27,11 @@ import {
   SolletExtensionWalletAdapter,
   SolongWalletAdapter,
 } from "@solana/wallet-adapter-wallets";
+import {
+  WalletModalProvider,
+  WalletModal,
+} from "@solana/wallet-adapter-react-ui";
+require("@solana/wallet-adapter-react-ui/styles.css");
 
 function MyApp({ Component, pageProps }) {
   const [DarkTheme, setDarkTheme] = useState(false);

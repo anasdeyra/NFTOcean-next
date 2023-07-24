@@ -1,14 +1,12 @@
 import { useWallet } from "@solana/wallet-adapter-react";
 
 const ConWalletItem = (props) => {
-  const { select, connect } = useWallet();
+  const { select } = useWallet();
 
   return (
     <div
       onClick={() => {
-        connect().then(() => {
-          select(props.name);
-        });
+        select(props.title);
       }}
       style={{ cursor: "pointer" }}
       className="col-lg-3 col-md-4 col-sm-6"
