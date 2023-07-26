@@ -18,12 +18,22 @@ export default function WalletButton() {
         onClick={() => {
           disconnect();
         }}
+        style={{ border: "none" }}
         className="btn-pill-v1"
       >
         Disconnect
       </button>
     );
-  if (connecting) return <button className="btn-pill-v1">connecting</button>;
+  if (connecting)
+    return (
+      <button style={{ border: "none" }} className="btn-pill-v1">
+        connecting
+      </button>
+    );
   if (disconnecting)
-    return <button className="btn-pill-v1">Disconnecting</button>;
+    return (
+      <button style={{ border: "none" }} className="btn-pill-v1">
+        Disconnecting
+      </button>
+    );
 }

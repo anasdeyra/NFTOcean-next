@@ -27,11 +27,7 @@ import {
   SolletExtensionWalletAdapter,
   SolongWalletAdapter,
 } from "@solana/wallet-adapter-wallets";
-import {
-  WalletModalProvider,
-  WalletModal,
-} from "@solana/wallet-adapter-react-ui";
-require("@solana/wallet-adapter-react-ui/styles.css");
+import { ThirdwebProvider as IpfsProvider } from "@thirdweb-dev/react";
 
 function MyApp({ Component, pageProps }) {
   const [DarkTheme, setDarkTheme] = useState(false);
@@ -70,9 +66,13 @@ function MyApp({ Component, pageProps }) {
           network={DESIRED_NETWROK}
         >
           <MetaplexProvider>
-            <Layout>
-              <Component {...pageProps} />
-            </Layout>
+            <IpfsProvider
+              clientId={process.env.NEXT_PUBLIC_THIRDWEBB_CLIENT_ID}
+            >
+              <Layout>
+                <Component {...pageProps} />
+              </Layout>
+            </IpfsProvider>
           </MetaplexProvider>
         </ThirdwebProvider>
       </ThemeContext.Provider>

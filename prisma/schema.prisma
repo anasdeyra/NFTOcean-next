@@ -14,3 +14,13 @@ model user {
   picture String
   banner String
 }
+
+model collection {
+  address String @id
+  name String
+  description String
+  coverImage String
+  img1 String
+  img2 String
+  fee Int
+}
