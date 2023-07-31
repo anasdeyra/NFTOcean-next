@@ -1,14 +1,22 @@
 import { useWallet } from "@solana/wallet-adapter-react";
 import dynamic from "next/dynamic";
+import { useRouter } from "next/router";
+import { useEffect } from "react";
 
 const ConWalletItem = dynamic(() => import("./wallets/WalletItem"), {
   ssr: false,
 });
 const ConWallets = () => {
-  const { wallets } = useWallet();
+  const router = useRouter();
+
+  const { wallets, connecting } = useWallet();
   const availableWallets = wallets.filter(
     ({ readyState }) => readyState === "Installed"
   );
+
+  useEffect(() => {
+    if (connecting) router.push("/");
+  }, [connecting]);
 
   return (
     <div className="wallet_grid_style bg-body-2 section_gap_y_top__2 section_gap_y_bottom__1">

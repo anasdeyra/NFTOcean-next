@@ -1,3 +1,4 @@
+import "../styles/tailwind.css";
 import "../styles/jquery.fancybox.min.css";
 import "../styles/dropzone.min.css";
 import "../styles/bootstrap-icons.css";

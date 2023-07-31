@@ -182,7 +182,6 @@ const MultipleNftform = () => {
                         width: "100%",
                         objectFit: "cover",
                         borderRadius: 30,
-                        objectPosition: "top",
                       }}
                       src={URL.createObjectURL(watch("coverImage"))}
                     />
@@ -248,7 +247,6 @@ const MultipleNftform = () => {
                         width: "100%",
                         objectFit: "cover",
                         borderRadius: 30,
-                        objectPosition: "top",
                       }}
                       src={URL.createObjectURL(watch("img1"))}
                     />
@@ -313,7 +311,6 @@ const MultipleNftform = () => {
                         width: "100%",
                         objectFit: "cover",
                         borderRadius: 30,
-                        objectPosition: "top",
                       }}
                       src={URL.createObjectURL(watch("img2"))}
                     />

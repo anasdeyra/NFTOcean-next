@@ -1,9 +1,10 @@
 // import Dropzone from 'react-dropzone'
-import Link from "next/link";
 import { useState } from "react";
 import { FileUploader } from "react-drag-drop-files";
 import { useForm } from "react-hook-form";
 import Modal from "../Modal";
+import NFTProperties from "../NFTProperties";
+import { FiPlus } from "react-icons/fi";
 
 const fileTypes = ["JPG", "PNG", "GIF", "AVIF", "WEBP"];
 
@@ -21,6 +22,9 @@ const SingleNftForm = () => {
       image: null,
       description: "",
       fee: null,
+      properties: [],
+      price: null,
+      collectionAddress: null,
     },
   });
 
@@ -30,6 +34,14 @@ const SingleNftForm = () => {
 
   const closeModal = () => {
     setIsOpen(false);
+  };
+
+  function handleProperties(p) {
+    setValue("properties", p);
+  }
+
+  const onSubmit = async (data) => {
+    console.log(data);
   };
 
   return (
@@ -51,15 +63,18 @@ const SingleNftForm = () => {
             width: "100%",
             objectFit: "cover",
             borderRadius: 30,
-            objectPosition: "top",
           }}
           src={URL.createObjectURL(watch("image"))}
         />
       ) : (
-        <form action="/file-upload" className="dropzone dropzone-area">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          action="/file-upload"
+          className="dropzone dropzone-area"
+        >
           <FileUploader
             handleChange={(f) => {
-              setValue("coverImage", f);
+              setValue("image", f);
             }}
             name="file"
             types={fileTypes}
@@ -107,11 +122,17 @@ const SingleNftForm = () => {
         </form>
       )}
 
-      <div id="create_item_form" className="pt-5">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        id="create_item_form"
+        className="pt-5"
+      >
         <h5 className="create_sub">Item Details</h5>
         <div className="custom_input__style pt-4">
           <label htmlFor="product__name">NFT Name</label>
           <input
+            required
+            {...register("name")}
             type="text"
             id="product__name"
             placeholder="e. g. `wme design art`with Photography"
@@ -120,6 +141,7 @@ const SingleNftForm = () => {
         <div className="custom_input__style pt-20">
           <label htmlFor="product__disc">Description (optional)</label>
           <textarea
+            {...register("description")}
             rows={4}
             style={{ resize: "none" }}
             type="text"
@@ -133,6 +155,7 @@ const SingleNftForm = () => {
             <div className="custom_input__style">
               <label htmlFor="product__price">ROYALTIES %</label>
               <input
+                {...register("fee")}
                 required
                 type="number"
                 id="product__price"
@@ -144,20 +167,14 @@ const SingleNftForm = () => {
             <div className="custom_input__style">
               <label htmlFor="product__propertie">PROPERTIES</label>
               <input
-                onFocus={() => {
+                required
+                onClick={() => {
                   setIsOpen(true);
                 }}
                 type="text"
                 id="product__propertie"
                 placeholder="e. g. {x: 100}"
               />
-              <Modal
-                close={closeModal}
-                isOpen={isOpen}
-                title={"NFT Properties"}
-              >
-                test
-              </Modal>
             </div>
           </div>
         </div>
@@ -168,6 +185,7 @@ const SingleNftForm = () => {
             <p>You can also receive offers on this item</p>
           </div>
           <input
+            required
             onChange={(e) => {
               setSale(e.currentTarget.checked);
             }}
@@ -177,14 +195,38 @@ const SingleNftForm = () => {
             defaultChecked
           />
         </div>
+        <div className="item_single__check mt-40">
+          <div>
+            <h6>Properties</h6>
+            <p>properties show up in the NFT details page</p>
+          </div>
+          <button
+            onClick={() => {
+              setIsOpen(true);
+            }}
+            type="button"
+            className="submit-v1 p-2 rounded-full"
+          >
+            <FiPlus size={20} />
+          </button>
+          <Modal close={closeModal} isOpen={isOpen} title={"NFT Properties"}>
+            <NFTProperties
+              close={closeModal}
+              handleProperties={handleProperties}
+              defaultProperties={watch("properties")}
+            />
+          </Modal>
+        </div>
         {sale && (
           <div className="mt-20">
             <div className="custom_input__style">
-              <label htmlFor="product__price">Price</label>
+              <label htmlFor="product__price">Price (in SOL)</label>
               <input
-                type="text"
+                required
+                {...register("price", { valueAsNumber: true })}
+                type="number"
                 id="product__price"
-                placeholder="e. g. `20$`"
+                placeholder="e. g. `20`"
               />
             </div>
           </div>
@@ -200,7 +242,7 @@ const SingleNftForm = () => {
             {isSubmitting ? "Creating NFT..." : "Create NFT"}
           </button>
         </div>
-      </div>
+      </form>
     </div>
   );
 };
