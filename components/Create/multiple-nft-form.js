@@ -1,23 +1,18 @@
 import CollectionGridItem from "../Marketplace/collection/CollectionGridItem";
 import { CATEGORIES } from "../../constant/const";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useSDK } from "@thirdweb-dev/react/solana";
 import { FileUploader } from "react-drag-drop-files";
-import { useStorageUpload } from "@thirdweb-dev/react";
 import axios from "axios";
+import { uploadFileToIPFS } from "../../metaplex/pinata";
+import { toast } from "react-hot-toast";
+import { useRouter } from "next/router";
 
 const fileTypes = ["JPG", "PNG", "GIF", "AVIF", "WEBP"];
 
 const MultipleNftform = () => {
-  const [preview, setPreview] = useState({
-    coverImage: "/images/collection/col-x1.png",
-    img1: "/images/collection/col-m1.png",
-    img2: "/images/collection/col-m2.png",
-    title: "Modern Art Collection",
-    pic: "/images/nft/avater-sm-three.png",
-    author: "Barry tone",
-  });
+  const router = useRouter();
 
   const {
     handleSubmit,
@@ -38,38 +33,96 @@ const MultipleNftform = () => {
     },
   });
 
-  const [img1, setImg1] = useState();
-  const [img2, setImg2] = useState();
-
   const sdk = useSDK();
-  const { mutateAsync: upload } = useStorageUpload();
 
   const onSubmit = async (data) => {
-    console.log("creating the collection on the chain");
-    return sdk.deployer
-      .createNftCollection({
+    // upload image cover
+    const ci = await uploadFileToIPFS(data.coverImage);
+
+    //creating the collection
+    const address = await toast.promise(
+      sdk.deployer.createNftCollection({
         name: data.name,
         description: data.description,
-        image: data.coverImage,
-      })
-      .then(async (address) => {
-        const uris = await upload({ data: [img1, img2] });
-        const d = {
-          // coverImage,
-          img1: uris[0],
-          img2: uris[1],
-          name: data.name,
-          description: data.description,
-          fee: data.fee,
-          address,
-        };
-        console.log("saving collection on db");
-        console.log(d);
-        return await axios.post("/api/create-collection", d, {
+        image: ci.pinataURL,
+      }),
+      {
+        loading: "creating the collection on the chain",
+        success: "collection created successfully!",
+        error: "there was a problem creating the collection!",
+      }
+    );
+
+    // adding royalty fee
+    const coll = await sdk.getNFTCollection(address);
+    await toast.promise(coll.updateRoyalty(data.fee * 100), {
+      loading: "setting royalty fee",
+      success: "royalty fee setted up successfully!",
+      error: "there was a problem setting up the royalty fee!",
+    });
+
+    // uploading images
+    const f1 = await uploadFileToIPFS(data.img1);
+    const f2 = await uploadFileToIPFS(data.img2);
+
+    const d = {
+      coverImage: ci.pinataURL,
+      img1: f1.pinataURL,
+      img2: f2.pinataURL,
+      name: data.name,
+      description: data.description,
+      fee: data.fee,
+      address,
+    };
+
+    // adding collection to database
+    return await toast
+      .promise(
+        axios.post("/api/create-collection", d, {
           headers: { "Content-Type": "application/json" },
-        });
+        }),
+        {
+          loading: "adding collection to the database",
+          success: "colling added to the database successfully!",
+          error: "there was a problem adding the collection to the database!",
+        }
+      )
+      .then(() => {
+        router.push("/nft/" + address);
       });
   };
+
+  const [preview, setPreview] = useState({
+    coverImage: "/images/collection/col-x1.png",
+    img1: "/images/collection/col-m1.png",
+    img2: "/images/collection/col-m2.png",
+    title: "Modern Art Collection",
+    pic: "/images/nft/avater-sm-three.png",
+    author: "Barry tone",
+  });
+
+  useEffect(() => {
+    if (watch("coverImage"))
+      setPreview((p) => ({
+        ...p,
+        coverImage: URL.createObjectURL(watch("coverImage")),
+      }));
+    if (watch("img1"))
+      setPreview((p) => ({
+        ...p,
+        img1: URL.createObjectURL(watch("img1")),
+      }));
+    if (watch("img2"))
+      setPreview((p) => ({
+        ...p,
+        img2: URL.createObjectURL(watch("img2")),
+      }));
+    if (watch("name").length > 0)
+      setPreview((p) => ({
+        ...p,
+        title: watch("name"),
+      }));
+  }, [watch("name"), watch("coverImage"), watch("img1"), watch("img2")]);
 
   return (
     <>
@@ -188,7 +241,7 @@ const MultipleNftform = () => {
                       </FileUploader>
                     </form>
                   )}
-                  {img1 ? (
+                  {watch("img1") ? (
                     <img
                       style={{
                         height: 180,
@@ -197,7 +250,7 @@ const MultipleNftform = () => {
                         borderRadius: 30,
                         objectPosition: "top",
                       }}
-                      src={URL.createObjectURL(img1)}
+                      src={URL.createObjectURL(watch("img1"))}
                     />
                   ) : (
                     <form
@@ -206,7 +259,7 @@ const MultipleNftform = () => {
                     >
                       <FileUploader
                         handleChange={(f) => {
-                          setImg1(f);
+                          setValue("img1", f);
                         }}
                         name="file"
                         types={fileTypes}
@@ -253,7 +306,7 @@ const MultipleNftform = () => {
                       </FileUploader>
                     </form>
                   )}
-                  {img2 ? (
+                  {watch("img2") ? (
                     <img
                       style={{
                         height: 180,
@@ -262,7 +315,7 @@ const MultipleNftform = () => {
                         borderRadius: 30,
                         objectPosition: "top",
                       }}
-                      src={URL.createObjectURL(img2)}
+                      src={URL.createObjectURL(watch("img2"))}
                     />
                   ) : (
                     <form
@@ -271,7 +324,7 @@ const MultipleNftform = () => {
                     >
                       <FileUploader
                         handleChange={(f) => {
-                          setImg2(f);
+                          setValue("img2", f);
                         }}
                         name="file"
                         types={fileTypes}
@@ -340,7 +393,9 @@ const MultipleNftform = () => {
                     <label htmlFor="product__disc">
                       Description (optional)
                     </label>
-                    <input
+                    <textarea
+                      rows={4}
+                      style={{ resize: "none" }}
                       {...register("description")}
                       type="text"
                       id="product__disc"
@@ -353,7 +408,7 @@ const MultipleNftform = () => {
                       <div className="custom_input__style">
                         <label htmlFor="product__price">ROYALTIES %</label>
                         <input
-                          {...register("fee")}
+                          {...register("fee", { valueAsNumber: true })}
                           type="number"
                           id="product__price"
                           placeholder="e. g. `3`"

@@ -27,7 +27,7 @@ import {
   SolletExtensionWalletAdapter,
   SolongWalletAdapter,
 } from "@solana/wallet-adapter-wallets";
-import { ThirdwebProvider as IpfsProvider } from "@thirdweb-dev/react";
+import { Toaster } from "react-hot-toast";
 
 function MyApp({ Component, pageProps }) {
   const [DarkTheme, setDarkTheme] = useState(false);
@@ -66,13 +66,10 @@ function MyApp({ Component, pageProps }) {
           network={DESIRED_NETWROK}
         >
           <MetaplexProvider>
-            <IpfsProvider
-              clientId={process.env.NEXT_PUBLIC_THIRDWEBB_CLIENT_ID}
-            >
-              <Layout>
-                <Component {...pageProps} />
-              </Layout>
-            </IpfsProvider>
+            <Layout>
+              <Component {...pageProps} />
+              <Toaster position="bottom-right" />
+            </Layout>
           </MetaplexProvider>
         </ThirdwebProvider>
       </ThemeContext.Provider>

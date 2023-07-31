@@ -3,15 +3,13 @@
 import { prisma } from "../../prisma/client";
 
 export default async function handler(req, res) {
-  // if (req.method !== "POST") return res.status(404).send("");
-  // const { coverImage, img1, img2, name, description, fee, address } = req.body;
-  console.log("body:");
-  console.log(req.body);
+  if (req.method !== "POST") return res.status(404).send("");
 
-  // const collection = await prisma.collection.create({
-  //   data: { address, coverImage, description, img1, img2, name, fee },
-  // });
-  // return res.json(collection);
+  const { coverImage, img1, img2, name, description, fee, address } = req.body;
+  const collection = await prisma.collection.create({
+    data: { address, coverImage, description, img1, img2, name, fee },
+  });
+  return res.json(collection);
 }
 
 export const config = {
