@@ -4,6 +4,7 @@ import Link from "next/link";
 import HeaderConstant from "../../../constant/Header/HeaderConstant";
 import { useIsVisible } from "react-is-visible";
 import WalletButton from "../../ConnectWallet/WalletButton";
+import { useSession } from "next-auth/react";
 
 const HeaderTwo = () => {
   const { DarkTheme, setDarkTheme } = useContext(ThemeContext);
@@ -12,6 +13,10 @@ const HeaderTwo = () => {
 
   const navRef = useRef(null);
   const isVisible = useIsVisible(navRef);
+
+  const { data } = useSession();
+
+  console.log(data);
 
   function ToggleTheme() {
     try {
@@ -322,6 +327,12 @@ const HeaderTwo = () => {
                 </nav>
 
                 <div className="nav-actions d-flex align-items-center">
+                  {data && (
+                    <img
+                      src={data.user.image}
+                      className="w-[35px] aspect-square rounded-full mr-2"
+                    />
+                  )}
                   <div className="d-none d-md-block mr-2">
                     <WalletButton />
                   </div>
@@ -332,7 +343,7 @@ const HeaderTwo = () => {
                         : setMobilesearch(true)
                     }
                     type="button"
-                    className="nav_search__icon mr-2 d-block d-xl-none mr-2 style__two"
+                    className="nav_search__icon mr-2 d-block d-xl-none style__two"
                     id="navSearch"
                   >
                     <svg

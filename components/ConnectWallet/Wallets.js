@@ -14,9 +14,9 @@ const ConWallets = () => {
     ({ readyState }) => readyState === "Installed"
   );
 
-  useEffect(() => {
-    if (connecting) router.push("/");
-  }, [connecting]);
+  // useEffect(() => {
+  //   if (connecting) router.push("/");
+  // }, [connecting]);
 
   return (
     <div className="wallet_grid_style bg-body-2 section_gap_y_top__2 section_gap_y_bottom__1">

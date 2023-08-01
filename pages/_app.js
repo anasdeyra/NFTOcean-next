@@ -29,6 +29,7 @@ import {
   SolongWalletAdapter,
 } from "@solana/wallet-adapter-wallets";
 import { Toaster } from "react-hot-toast";
+import { SessionProvider } from "next-auth/react";
 
 function MyApp({ Component, pageProps }) {
   const [DarkTheme, setDarkTheme] = useState(false);
@@ -60,20 +61,22 @@ function MyApp({ Component, pageProps }) {
 
   return (
     <>
-      <ThemeContext.Provider value={{ DarkTheme, setDarkTheme }}>
-        <ThirdwebProvider
-          autoConnect
-          wallets={wallets}
-          network={DESIRED_NETWROK}
-        >
-          <MetaplexProvider>
-            <Layout>
-              <Component {...pageProps} />
-              <Toaster position="bottom-right" />
-            </Layout>
-          </MetaplexProvider>
-        </ThirdwebProvider>
-      </ThemeContext.Provider>
+      <SessionProvider>
+        <ThemeContext.Provider value={{ DarkTheme, setDarkTheme }}>
+          <ThirdwebProvider
+            autoConnect
+            wallets={wallets}
+            network={DESIRED_NETWROK}
+          >
+            <MetaplexProvider>
+              <Layout>
+                <Component {...pageProps} />
+                <Toaster position="bottom-right" />
+              </Layout>
+            </MetaplexProvider>
+          </ThirdwebProvider>
+        </ThemeContext.Provider>
+      </SessionProvider>
     </>
   );
 }
