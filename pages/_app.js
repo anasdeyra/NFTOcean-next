@@ -9,6 +9,7 @@ import "../styles/style.css";
 import "../styles/responsive.css";
 import "../styles/custom.css";
 import "../styles/nice-select.css";
+import "../styles/header.css";
 
 import { useEffect, useMemo, useState } from "react";
 import Layout from "../components/Layout";

@@ -88,13 +88,8 @@ const HeaderTwo = () => {
               <div className="col-xl-4 col-2 col-lg-3 col-md-2 col-2 align-items-center d-flex order-0">
                 <div className="nav-logo logo-switch d-flex justify-content-between align-items-center">
                   <Link href="/">
-                    <a className="logo-dark">
-                      <img src={HeaderConstant.LogoDark} alt="logo" />
-                    </a>
-                  </Link>
-                  <Link href="/">
-                    <a className="logo-light">
-                      <img src={HeaderConstant.LogoLight} alt="logo" />
+                    <a className="logo-text font-bold min-w-[112px] text-xl">
+                      NFT Ireland
                     </a>
                   </Link>
                 </div>
@@ -135,13 +130,8 @@ const HeaderTwo = () => {
                 >
                   <div className="inner-logo d-xl-none text-center pt-4">
                     <Link href="/">
-                      <a className="for-dark">
-                        <img src="/images/logo.png" alt="" />
-                      </a>
-                    </Link>
-                    <Link href="/">
-                      <a className="for-light">
-                        <img src="/images/logo-v2.png" alt="" />
+                      <a className="logo-text font-bold min-w-[112px] text-xl">
+                        NFT Ireland
                       </a>
                     </Link>
                   </div>
