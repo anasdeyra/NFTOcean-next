@@ -25,7 +25,7 @@ export default function NFTProperties({
       <div className="mt-6">
         <p className="dark:text-jacarta-300 mb-8">
           Item Properties show up underneath your item, are clickable, and can
-          be filtered in your collection's sidebar.
+          be filtered in your collection&apos;s sidebar.
         </p>
 
         {properties.map(({ name, value }, i) => (

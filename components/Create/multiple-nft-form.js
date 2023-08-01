@@ -109,7 +109,7 @@ const MultipleNftform = () => {
     img2: "/images/collection/col-m2.png",
     title: "Modern Art Collection",
     pic: data?.user.image,
-    author: data.user.name,
+    author: data?.user.name,
   });
 
   useEffect(() => {

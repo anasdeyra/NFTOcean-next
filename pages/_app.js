@@ -30,6 +30,7 @@ import {
 } from "@solana/wallet-adapter-wallets";
 import { Toaster } from "react-hot-toast";
 import { SessionProvider } from "next-auth/react";
+import { WalletProvider } from "@solana/wallet-adapter-react";
 
 function MyApp({ Component, pageProps }) {
   const [DarkTheme, setDarkTheme] = useState(false);
@@ -63,18 +64,16 @@ function MyApp({ Component, pageProps }) {
     <>
       <SessionProvider>
         <ThemeContext.Provider value={{ DarkTheme, setDarkTheme }}>
-          <ThirdwebProvider
-            autoConnect
-            wallets={wallets}
-            network={DESIRED_NETWROK}
-          >
-            <MetaplexProvider>
-              <Layout>
-                <Component {...pageProps} />
-                <Toaster position="bottom-right" />
-              </Layout>
-            </MetaplexProvider>
-          </ThirdwebProvider>
+          <WalletProvider autoConnect wallets={wallets}>
+            <ThirdwebProvider network={DESIRED_NETWROK}>
+              <MetaplexProvider>
+                <Layout>
+                  <Component {...pageProps} />
+                  <Toaster position="bottom-right" />
+                </Layout>
+              </MetaplexProvider>
+            </ThirdwebProvider>
+          </WalletProvider>
         </ThemeContext.Provider>
       </SessionProvider>
     </>
