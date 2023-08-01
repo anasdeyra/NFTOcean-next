@@ -41,8 +41,8 @@ export default async function auth(req, res) {
           if (!validationResult)
             throw new Error("Could not validate the signed message");
 
-          const user = await prisma.collection.findFirst({
-            where: { address: String(signinMessage.publicKey) },
+          const user = await prisma.user.findFirst({
+            where: { address: signinMessage.publicKey },
           });
 
           if (!user) {
@@ -60,14 +60,14 @@ export default async function auth(req, res) {
               });
 
             return {
-              address: signinMessage.publicKey,
+              email: signinMessage.publicKey,
               image: `https://avatars.dicebear.com/api/identicon/${signinMessage.publicKey}.svg`,
               name: `user ${signinMessage.publicKey.slice(0, 4)}`,
             };
           }
 
           return {
-            address: user.address,
+            email: user.address,
             name: user.name,
             image: user.image,
           };
@@ -93,12 +93,14 @@ export default async function auth(req, res) {
     },
     secret: process.env.NEXTAUTH_SECRET,
     callbacks: {
-      async session({ session, token, user }) {
-        console.log({ session, token, user });
-        if (user) {
-          session.user = user;
-        }
+      async session({ session, token }) {
+        if (token.user) session.user = token.user;
+
         return session;
+      },
+      async jwt({ user, token }) {
+        if (user) token.user = user;
+        return token;
       },
     },
   });

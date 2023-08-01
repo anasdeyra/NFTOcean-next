@@ -1,23 +1,26 @@
-import HomeMarketplaceGrid from "../components/Home/HomeMarketplaceGrid";
-import HomeSeller from "../components/Home/HomeSeller";
-import HomeSlider from "../components/Home/HomeSlider";
-import HomeTranding from "../components/Home/HomeTranding";
+import HomeTwoSlider from "../components/HomeTwo/HomeTwoSlider"
+import HTAuction from "../components/HomeTwo/HTAuction"
+import HTCollections from "../components/HomeTwo/HTCollections"
+import HTDownloadSection from "../components/HomeTwo/HTDownloadSection"
+import HTExplore from "../components/HomeTwo/HTExplore"
+import HTLiveNotification from "../components/HomeTwo/HTliveNotification"
+import HTSellers from "../components/HomeTwo/HTSellers"
+import HeaderTwo from "../components/Layout/Headers/HeaderTwo"
 import FooterOne from "../components/Layout/Footers/FooterOne";
-import HeaderOne from "../components/Layout/Headers/HeaderOne";
-import HomeCollections from "../components/Home/HomeCollections"
-import HomeFeature from "../components/Home/HomeFeature";
 
-export default function Home() {
-return (
+const HomeTwo=()=>{
+return(
 <>
-<HeaderOne/>
-<HomeSlider/>
-<HomeTranding/>
-<HomeSeller/>
-<HomeMarketplaceGrid/>
-<HomeCollections/>
-<HomeFeature/>
+<HeaderTwo/>
+<HomeTwoSlider/>
+<HTLiveNotification/>
+<HTAuction/>
+<HTCollections/>
+<HTExplore/>
+<HTSellers/>
+<HTDownloadSection/>
 <FooterOne/>
-</>  
+</>
 )
 }
+export default HomeTwo

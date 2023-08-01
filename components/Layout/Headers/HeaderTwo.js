@@ -16,8 +16,6 @@ const HeaderTwo = () => {
 
   const { data } = useSession();
 
-  console.log(data);
-
   function ToggleTheme() {
     try {
       if (DarkTheme) {
@@ -271,18 +269,18 @@ const HeaderTwo = () => {
                         data-height="150px"
                       >
                         <li>
+                          <Link href="/create">
+                            <a>Create</a>
+                          </Link>
+                        </li>
+                        <li>
                           <Link href="/create-nft">
                             <a>Create NFT</a>
                           </Link>
                         </li>
                         <li>
-                          <Link href="/create-multiple-nft">
-                            <a>Create NFT (Maltiple)</a>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/create-single-nft">
-                            <a>Create NFT (Single)</a>
+                          <Link href="/create-collection">
+                            <a>Create Collection</a>
                           </Link>
                         </li>
                         <li>

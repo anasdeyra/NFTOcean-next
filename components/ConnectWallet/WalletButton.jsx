@@ -9,7 +9,7 @@ export default function WalletButton() {
   const wallet = useWallet();
 
   const { data: session, status } = useSession();
-  const loading = status === "loading";
+  console.log(session);
 
   const handleSignIn = async () => {
     try {
@@ -43,7 +43,6 @@ export default function WalletButton() {
 
   useEffect(() => {
     if (wallet.connected && status === "unauthenticated") {
-      console.log("handle signin");
       handleSignIn();
     }
   }, [wallet.connected]);

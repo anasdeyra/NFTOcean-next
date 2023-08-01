@@ -1,12 +1,23 @@
 // import Dropzone from 'react-dropzone'
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FileUploader } from "react-drag-drop-files";
 import { useForm } from "react-hook-form";
 import Modal from "../Modal";
 import NFTProperties from "../NFTProperties";
 import { FiPlus } from "react-icons/fi";
+import CollectionSelectInput from "../CollectionSelectInput";
+import axios from "axios";
+import { useWallet } from "@solana/wallet-adapter-react";
+import { useSDK } from "@thirdweb-dev/react/solana";
+import { toast } from "react-hot-toast";
+import { useRouter } from "next/router";
+import { useAuctionHouse } from "../../metaplex/useAuctionHouse";
 
 const fileTypes = ["JPG", "PNG", "GIF", "AVIF", "WEBP"];
+
+const getUserCollections = (address) => {
+  return axios.get(`/api/getUserCollections?address=${address}`);
+};
 
 const SingleNftForm = () => {
   const {
@@ -40,9 +51,48 @@ const SingleNftForm = () => {
     setValue("properties", p);
   }
 
+  const sdk = useSDK();
+
+  const router = useRouter();
+  const { list } = useAuctionHouse();
+
   const onSubmit = async (data) => {
-    console.log(data);
+    const collection = await sdk.getNFTCollection(data.collectionAddress);
+    const nftAddress = await toast.promise(
+      collection.mint({
+        name: data.name,
+        image: data.image,
+        description: data.description,
+        properties: data.properties,
+      }),
+      {
+        loading: "Creating NFT",
+        error: "Failed to create NFT!",
+        success: "NFT created successfully!",
+      }
+    );
+
+    if (!sale) return router.push(`/nft/${nftAddress}`);
+
+    await toast.promise(list(nftAddress, data.price), {
+      loading: `Listing NFT for ${data.price} SOL`,
+      error: "There was a problem listing your NFT!",
+      success: "NFT listed successfully!",
+    });
+    return router.push(`/nft/${nftAddress}`);
   };
+
+  const [userCollections, setUserCollections] = useState(null);
+
+  const { publicKey } = useWallet();
+
+  useEffect(() => {
+    if (!publicKey) return;
+
+    getUserCollections(publicKey.toBase58()).then(({ data }) => {
+      setUserCollections(data);
+    });
+  }, [publicKey]);
 
   return (
     <div className="item_create__details">
@@ -151,49 +201,17 @@ const SingleNftForm = () => {
         </div>
 
         <div className="row">
-          <div className="col-md-6 pt-20">
+          <div className=" pt-20">
             <div className="custom_input__style">
-              <label htmlFor="product__price">ROYALTIES %</label>
-              <input
-                {...register("fee")}
-                required
-                type="number"
-                id="product__price"
-                placeholder="e. g. `3`"
-              />
-            </div>
-          </div>
-          <div className="col-md-6 pt-20">
-            <div className="custom_input__style">
-              <label htmlFor="product__propertie">PROPERTIES</label>
-              <input
-                required
-                onClick={() => {
-                  setIsOpen(true);
+              <label htmlFor="product__propertie">Collection</label>
+              <CollectionSelectInput
+                data={userCollections}
+                onChange={({ address }) => {
+                  setValue("collectionAddress", address);
                 }}
-                type="text"
-                id="product__propertie"
-                placeholder="e. g. {x: 100}"
               />
             </div>
           </div>
-        </div>
-
-        <div className="item_single__check mt-40">
-          <div>
-            <h6>Put on sale</h6>
-            <p>You can also receive offers on this item</p>
-          </div>
-          <input
-            required
-            onChange={(e) => {
-              setSale(e.currentTarget.checked);
-            }}
-            value={sale}
-            type="checkbox"
-            className="item__check"
-            defaultChecked
-          />
         </div>
         <div className="item_single__check mt-40">
           <div>
@@ -217,6 +235,22 @@ const SingleNftForm = () => {
             />
           </Modal>
         </div>
+        <div className="item_single__check mt-40">
+          <div>
+            <h6>Put on sale</h6>
+            <p>You can also receive offers on this item</p>
+          </div>
+          <input
+            onChange={(e) => {
+              setSale(e.currentTarget.checked);
+            }}
+            value={sale}
+            type="checkbox"
+            className="item__check"
+            defaultChecked
+          />
+        </div>
+
         {sale && (
           <div className="mt-20">
             <div className="custom_input__style">
@@ -224,7 +258,6 @@ const SingleNftForm = () => {
               <input
                 required
                 {...register("price", { valueAsNumber: true })}
-                type="number"
                 id="product__price"
                 placeholder="e. g. `20`"
               />

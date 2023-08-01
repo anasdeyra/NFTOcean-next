@@ -22,7 +22,7 @@ export default function NFTProperties({
   };
   return (
     <div>
-      <form onSubmit={handleSubmit(onSubmit)} className="mt-6">
+      <div className="mt-6">
         <p className="dark:text-jacarta-300 mb-8">
           Item Properties show up underneath your item, are clickable, and can
           be filtered in your collection's sidebar.
@@ -83,12 +83,13 @@ export default function NFTProperties({
 
         <button
           style={{ borderRadius: 8 }}
-          type="submit"
+          type="button"
           className="btn-pill-v2 border justify-center rounded-lg w-full"
+          onClick={handleSubmit(onSubmit)}
         >
           {properties.length > 0 ? "Add More" : "Add a property"}
         </button>
-      </form>
+      </div>
       {/* <!-- end body --> */}
 
       <button

@@ -8,6 +8,7 @@ import axios from "axios";
 import { uploadFileToIPFS } from "../../metaplex/pinata";
 import { toast } from "react-hot-toast";
 import { useRouter } from "next/router";
+import { useSession } from "next-auth/react";
 
 const fileTypes = ["JPG", "PNG", "GIF", "AVIF", "WEBP"];
 
@@ -62,8 +63,16 @@ const MultipleNftform = () => {
     });
 
     // uploading images
-    const f1 = await uploadFileToIPFS(data.img1);
-    const f2 = await uploadFileToIPFS(data.img2);
+    const f1 = await toast.promise(uploadFileToIPFS(data.img1), {
+      error: "failed to upload an image!",
+      loading: "uploading image 1",
+      success: "image 1 uploaded!",
+    });
+    const f2 = await toast.promise(uploadFileToIPFS(data.img2), {
+      error: "failed to upload an image!",
+      loading: "uploading image 2",
+      success: "image 2 uploaded!",
+    });
 
     const d = {
       coverImage: ci.pinataURL,
@@ -88,17 +97,19 @@ const MultipleNftform = () => {
         }
       )
       .then(() => {
-        router.push("/nft/" + address);
+        router.push("/collection/" + address);
       });
   };
+
+  const { data } = useSession();
 
   const [preview, setPreview] = useState({
     coverImage: "/images/collection/col-x1.png",
     img1: "/images/collection/col-m1.png",
     img2: "/images/collection/col-m2.png",
     title: "Modern Art Collection",
-    pic: "/images/nft/avater-sm-three.png",
-    author: "Barry tone",
+    pic: data?.user.image,
+    author: data.user.name,
   });
 
   useEffect(() => {
@@ -452,4 +463,5 @@ const MultipleNftform = () => {
     </>
   );
 };
+
 export default MultipleNftform;
