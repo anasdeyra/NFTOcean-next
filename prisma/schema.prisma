@@ -27,4 +27,10 @@ model User {
   image String
   banner String
   collections Collection[]
+  joinedAt DateTime @default(now())
+  number Int @default(autoincrement())
+  website String?
+  instagram String?
+  twitter String?
+  @@index([number])
 }
