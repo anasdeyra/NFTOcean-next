@@ -19,7 +19,7 @@ const getUserCollections = (address) => {
   return axios.get(`/api/getUserCollections?address=${address}`);
 };
 
-const SingleNftForm = () => {
+const SingleNftForm = ({ setPreview }) => {
   const {
     handleSubmit,
     register,
@@ -93,6 +93,15 @@ const SingleNftForm = () => {
       setUserCollections(data);
     });
   }, [publicKey]);
+
+  //update preview
+  useEffect(() => {
+    if (watch("name") && watch("name").length > 0)
+      setPreview((p) => ({ ...p, name: watch("name") }));
+    if (watch("price")) setPreview((p) => ({ ...p, price: watch("price") }));
+    if (watch("image"))
+      setPreview((p) => ({ ...p, image: URL.createObjectURL(watch("image")) }));
+  }, [watch("name"), watch("image"), watch("price")]);
 
   return (
     <div className="item_create__details">
