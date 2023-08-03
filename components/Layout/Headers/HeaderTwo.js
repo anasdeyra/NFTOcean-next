@@ -5,6 +5,7 @@ import HeaderConstant from "../../../constant/Header/HeaderConstant";
 import { useIsVisible } from "react-is-visible";
 import WalletButton from "../../ConnectWallet/WalletButton";
 import { useSession } from "next-auth/react";
+import UserMenu from "../../UserMenu";
 
 const HeaderTwo = () => {
   const { DarkTheme, setDarkTheme } = useContext(ThemeContext);
@@ -315,12 +316,7 @@ const HeaderTwo = () => {
                 </nav>
 
                 <div className="nav-actions d-flex align-items-center">
-                  {data && (
-                    <img
-                      src={data.user.image}
-                      className="w-[35px] aspect-square rounded-full mr-2"
-                    />
-                  )}
+                  {data && <UserMenu user={data.user} />}
                   <div className="d-none d-md-block mr-2">
                     <WalletButton />
                   </div>
