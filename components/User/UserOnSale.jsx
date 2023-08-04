@@ -2,8 +2,8 @@ import { useAuctionHouse } from "../../metaplex/useAuctionHouse";
 import { useEffect, useState } from "react";
 import { PublicKey } from "@metaplex-foundation/js";
 import AupGridItem from "../AuthorProfile/AupGridItem";
-import axios from "axios";
 import Loader from "../Loader";
+import axios from "axios";
 
 export default function UserOnSale({ user }) {
   const { getListings } = useAuctionHouse();
@@ -15,7 +15,12 @@ export default function UserOnSale({ user }) {
     if (!user) return;
     const data = await getListings({ seller: new PublicKey(user.address) });
 
-    Promise.all(data.map(async (d) => d))
+    Promise.all(
+      data.map(async (n) => {
+        const metadata = await axios.get(n.asset.uri).then(({ data }) => data);
+        return { ...n, metadata };
+      })
+    )
       .then((metadatas) => setNfts(metadatas))
       .finally(() => {
         setIsLoading(false);
@@ -48,13 +53,13 @@ export default function UserOnSale({ user }) {
   return (
     <div className="tab-pane fade tb_grid_aut show active" id="onSale">
       <div className="row row-cols-lg-3 row-cols-sm-2 row-cols-1 gy-4">
-        {nfts.map(({ image, name, mintAddress }, i) => (
+        {nfts.map(({ asset, metadata }, i) => (
           <AupGridItem
             key={i}
-            nftAddress={mintAddress}
-            image={image}
+            nftAddress={asset.mint.address.toString()}
+            image={metadata.image}
             username={user.name}
-            title={name}
+            title={asset.name}
             userAddress={user.address}
           />
         ))}

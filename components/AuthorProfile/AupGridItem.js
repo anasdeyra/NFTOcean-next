@@ -37,7 +37,7 @@ const AupGridItem = (props) => {
 
           <div className="nft__title">
             <h5>
-              <Link href="/nft-detail">
+              <Link href={`/nft/${props.nftAddress}`}>
                 <a>{props.title}</a>
               </Link>
             </h5>

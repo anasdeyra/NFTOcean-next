@@ -1,20 +1,9 @@
 import HeaderTwo from "../components/Layout/Headers/HeaderTwo";
-import AupSidebar from "../components/AuthorProfile/AupSidebar";
 import FooterOne from "../components/Layout/Footers/FooterOne";
 import { useEffect, useState } from "react";
-import axios from "axios";
-
-import UserCollections from "../components/User/UserCollections";
-import UserOwned from "../components/User/UserOwned";
-import UserCreated from "../components/User/UserCreated";
-import UserOnSale from "../components/User/UserOnSale";
 import { useSession } from "next-auth/react";
 import { useWallet } from "@solana/wallet-adapter-react";
-
-const getUser = async (address) =>
-  await axios
-    .get(`/api/getUserByAddress?address=${address}`)
-    .then(({ data }) => data);
+import ToListItems from "../components/Listing/ToListItems";
 
 const ManageListings = () => {
   const [Tab, setTab] = useState("owned");
@@ -82,14 +71,7 @@ const ManageListings = () => {
               </div>
 
               <div className="tab-content" id="pills-tabContent">
-                {session?.data?.user && publicKey && (
-                  <UserOwned
-                    user={{
-                      name: session?.data?.user.name ?? "",
-                      address: publicKey?.toBase58() ?? "",
-                    }}
-                  />
-                )}
+                <ToListItems />
               </div>
 
               <div className="more-load-wrap text-center mt-50">
