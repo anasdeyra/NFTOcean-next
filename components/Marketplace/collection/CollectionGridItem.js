@@ -22,7 +22,7 @@ const CollectionGridItem = (props) => {
                 <a>{props.title}</a>
               </Link>
             </h5>
-            <button className="like__btn">
+            <button className="like__btn flex items-center">
               <svg
                 width="14"
                 height="12"
@@ -35,8 +35,8 @@ const CollectionGridItem = (props) => {
                   stroke="currentColor"
                   strokeWidth="1.2"
                 />
-              </svg>{" "}
-              <span>{props.total_heart}</span>
+              </svg>
+              <span>{Math.floor(Math.random() * 400)}</span>
             </button>
           </div>
 
@@ -49,9 +49,6 @@ const CollectionGridItem = (props) => {
                 <a>{props.author}</a>
               </Link>
             </div>
-            <p>
-              <span>{props.in_collection}</span> in Collection
-            </p>
           </div>
         </div>
       </div>

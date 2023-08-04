@@ -9,7 +9,6 @@ export default function WalletButton() {
   const wallet = useWallet();
 
   const { data: session, status } = useSession();
-  console.log(session);
 
   const handleSignIn = async () => {
     try {

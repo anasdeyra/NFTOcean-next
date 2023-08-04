@@ -1,11 +1,14 @@
 import HeaderTwo from "../../components/Layout/Headers/HeaderTwo";
 import AupSidebar from "../../components/AuthorProfile/AupSidebar";
 import FooterOne from "../../components/Layout/Footers/FooterOne";
-import AupGridItem from "../../components/AuthorProfile/AupGridItem";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import axios from "axios";
 import { useSession } from "next-auth/react";
+import UserCollections from "../../components/User/UserCollections";
+import UserOwned from "../../components/User/UserOwned";
+import UserCreated from "../../components/User/UserCreated";
+import UserOnSale from "../../components/User/UserOnSale";
 
 const getUser = async (address) =>
   await axios
@@ -13,7 +16,7 @@ const getUser = async (address) =>
     .then(({ data }) => data);
 
 const AuthorProfilePage = () => {
-  const [Tab, setTab] = useState("tb_48");
+  const [Tab, setTab] = useState("owned");
 
   // change tab
   async function ChangeTab(tb) {
@@ -172,21 +175,41 @@ const AuthorProfilePage = () => {
                     <li className="nav-item" role="presentation">
                       <button
                         className={`nav-link ${
-                          Tab === "tb_48" ? "active" : ""
+                          Tab === "owned" ? "active" : ""
                         }`}
-                        onClick={(e) => ChangeTab("tb_48")}
+                        onClick={(e) => ChangeTab("owned")}
                       >
-                        Creations 48
+                        Owned
                       </button>
                     </li>
                     <li className="nav-item" role="presentation">
                       <button
                         className={`nav-link ${
-                          Tab === "tb_24" ? "active" : ""
+                          Tab === "created" ? "active" : ""
                         }`}
-                        onClick={(e) => ChangeTab("tb_24")}
+                        onClick={(e) => ChangeTab("created")}
                       >
-                        Collections 24
+                        Created
+                      </button>
+                    </li>
+                    <li className="nav-item" role="presentation">
+                      <button
+                        className={`nav-link ${
+                          Tab === "onSale" ? "active" : ""
+                        }`}
+                        onClick={(e) => ChangeTab("onSale")}
+                      >
+                        On Sale
+                      </button>
+                    </li>
+                    <li className="nav-item" role="presentation">
+                      <button
+                        className={`nav-link ${
+                          Tab === "collections" ? "active" : ""
+                        }`}
+                        onClick={(e) => ChangeTab("collections")}
+                      >
+                        Collections
                       </button>
                     </li>
                   </ul>
@@ -194,99 +217,10 @@ const AuthorProfilePage = () => {
               </div>
 
               <div className="tab-content" id="pills-tabContent">
-                <div
-                  className="tab-pane fade tb_grid_aut show active"
-                  id="tb_48"
-                >
-                  <div className="row row-cols-lg-3 row-cols-sm-2 row-cols-1 gy-4">
-                    <AupGridItem
-                      image="/images/nft/auction-one.png"
-                      username="Desmond Eagle"
-                      title="Abstract Painting"
-                      price="0.01 ETH"
-                    />
-
-                    <AupGridItem
-                      image="/images/nft/auction-two.png"
-                      username="Desmond Eagle"
-                      title="Abstract Painting"
-                      price="0.01 ETH"
-                    />
-
-                    <AupGridItem
-                      image="/images/nft/auction-three.png"
-                      username="Desmond Eagle"
-                      title="Abstract Painting"
-                      price="0.01 ETH"
-                    />
-
-                    <AupGridItem
-                      image="/images/nft/auction-four.png"
-                      username="Desmond Eagle"
-                      title="Abstract Painting"
-                      price="0.01 ETH"
-                    />
-
-                    <AupGridItem
-                      image="/images/nft/auction-five.png"
-                      username="Desmond Eagle"
-                      title="Abstract Painting"
-                      price="0.01 ETH"
-                    />
-
-                    <AupGridItem
-                      image="/images/nft/auction-six.png"
-                      username="Desmond Eagle"
-                      title="Abstract Painting"
-                      price="0.01 ETH"
-                    />
-                  </div>
-                </div>
-                <div className="tab-pane fade tb_grid_aut" id="tb_24">
-                  <div className="row row-cols-lg-3 row-cols-sm-2 row-cols-1 gy-4">
-                    <AupGridItem
-                      image="/images/nft/auction-eight.png"
-                      username="Desmond Eagle"
-                      title="Abstract Painting"
-                      price="0.01 ETH"
-                    />
-
-                    <AupGridItem
-                      image="/images/nft/auction-nine.png"
-                      username="Desmond Eagle"
-                      title="Abstract Painting"
-                      price="0.01 ETH"
-                    />
-
-                    <AupGridItem
-                      image="/images/nft/auction-five.png"
-                      username="Desmond Eagle"
-                      title="Abstract Painting"
-                      price="0.01 ETH"
-                    />
-
-                    <AupGridItem
-                      image="/images/nft/auction-six.png"
-                      username="Desmond Eagle"
-                      title="Abstract Painting"
-                      price="0.01 ETH"
-                    />
-
-                    <AupGridItem
-                      image="/images/nft/auction-seven.png"
-                      username="Desmond Eagle"
-                      title="Abstract Painting"
-                      price="0.01 ETH"
-                    />
-
-                    <AupGridItem
-                      image="/images/nft/auction-two.png"
-                      username="Desmond Eagle"
-                      title="Abstract Painting"
-                      price="0.01 ETH"
-                    />
-                  </div>
-                </div>
+                <UserOwned user={user} />
+                <UserCreated user={user} />
+                <UserOnSale user={user} />
+                <UserCollections user={user} />
               </div>
 
               <div className="more-load-wrap text-center mt-50">

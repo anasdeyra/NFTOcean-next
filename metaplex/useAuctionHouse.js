@@ -36,8 +36,6 @@ export function useAuctionHouse() {
       .auctionHouse()
       .findListings({ auctionHouse, ...args });
 
-    console.log({ lazyListings });
-
     const liveListings = lazyListings.filter(({ canceledAt }) => !canceledAt);
 
     const loadedListings = await Promise.all(
