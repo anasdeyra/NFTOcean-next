@@ -30,7 +30,7 @@ const MultipleNftform = () => {
       coverImage: null,
       img1: null,
       img2: null,
-      category: "Art",
+      category: "",
     },
   });
 
@@ -82,6 +82,7 @@ const MultipleNftform = () => {
       description: data.description,
       fee: data.fee,
       address,
+      category: data.category,
     };
 
     // adding collection to database

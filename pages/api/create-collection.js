@@ -8,7 +8,8 @@ export default async function handler(req, res) {
   const session = await getServerSession(req, res);
   if (!session) return res.status(401).send("");
 
-  const { coverImage, img1, img2, name, description, fee, address } = req.body;
+  const { coverImage, img1, img2, name, description, fee, address, category } =
+    req.body;
   const collection = await prisma.collection.create({
     data: {
       address,
@@ -19,6 +20,7 @@ export default async function handler(req, res) {
       name,
       fee,
       creatorAddress: session.user.email,
+      category,
     },
   });
   return res.json(collection);
