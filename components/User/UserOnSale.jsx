@@ -1,6 +1,6 @@
 import { useAuctionHouse } from "../../metaplex/useAuctionHouse";
 import { useEffect, useState } from "react";
-import { PublicKey } from "@metaplex-foundation/js";
+import { PublicKey, sol } from "@metaplex-foundation/js";
 import AupGridItem from "../AuthorProfile/AupGridItem";
 import Loader from "../Loader";
 import axios from "axios";
@@ -53,7 +53,7 @@ export default function UserOnSale({ user }) {
   return (
     <div className="tab-pane fade tb_grid_aut show active" id="onSale">
       <div className="row row-cols-lg-3 row-cols-sm-2 row-cols-1 gy-4">
-        {nfts.map(({ asset, metadata }, i) => (
+        {nfts.map(({ asset, metadata, price }, i) => (
           <AupGridItem
             key={i}
             nftAddress={asset.mint.address.toString()}
@@ -61,6 +61,7 @@ export default function UserOnSale({ user }) {
             username={user.name}
             title={asset.name}
             userAddress={user.address}
+            price={price.basisPoints.toNumber() / 1000000000}
           />
         ))}
       </div>

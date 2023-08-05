@@ -33,4 +33,15 @@ model User {
   instagram String?
   twitter String?
   @@index([number])
+  nfts FeaturedNft[]
+}
+
+model FeaturedNft {
+  address String @id
+  name String
+  image String
+  userAddress String
+  user User @relation(fields: [userAddress],references: [address])
+  @@index([userAddress])
+  price Int?
 }

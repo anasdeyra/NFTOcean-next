@@ -42,8 +42,12 @@ const AupGridItem = (props) => {
               </Link>
             </h5>
             {props.price && (
-              <ins className="current-price">
-                <img src="/images/icons/tri-flash-blue.svg" alt="" />
+              <ins className="current-price grow justify-end">
+                <img
+                  src="/images/icons/sol.svg"
+                  alt=""
+                  className="max-w-4 max-h-4"
+                />
                 <span>{props.price}</span>
               </ins>
             )}
