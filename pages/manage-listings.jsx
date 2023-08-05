@@ -1,9 +1,8 @@
 import HeaderTwo from "../components/Layout/Headers/HeaderTwo";
 import FooterOne from "../components/Layout/Footers/FooterOne";
-import { useEffect, useState } from "react";
-import { useSession } from "next-auth/react";
-import { useWallet } from "@solana/wallet-adapter-react";
+import { useState } from "react";
 import ToListItems from "../components/Listing/ToListItems";
+import ListedItems from "../components/Listing/ListedItems";
 
 const ManageListings = () => {
   const [Tab, setTab] = useState("owned");
@@ -26,11 +25,6 @@ const ManageListings = () => {
       ("error");
     }
   }
-
-  useEffect(() => {}, []);
-
-  const session = useSession();
-  const { publicKey } = useWallet();
 
   return (
     <>
@@ -59,9 +53,9 @@ const ManageListings = () => {
                     <li className="nav-item" role="presentation">
                       <button
                         className={`nav-link ${
-                          Tab === "listing" ? "active" : ""
+                          Tab === "listings" ? "active" : ""
                         }`}
-                        onClick={(e) => ChangeTab("created")}
+                        onClick={(e) => ChangeTab("listings")}
                       >
                         Listings
                       </button>
@@ -72,6 +66,7 @@ const ManageListings = () => {
 
               <div className="tab-content" id="pills-tabContent">
                 <ToListItems />
+                <ListedItems />
               </div>
 
               <div className="more-load-wrap text-center mt-50">

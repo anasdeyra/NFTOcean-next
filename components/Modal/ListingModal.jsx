@@ -12,11 +12,15 @@ export default function ListingModal({ nft, isOpen, close }) {
   const { list } = useAuctionHouse();
 
   const onSubmit = async ({ price }) => {
-    return await toast.promise(list(nft.mintAddress.toString(), price), {
-      error: "There was a problem listing your NFT!",
-      success: "NFT listed successfully!",
-      loading: "Listing your NFT..",
-    });
+    return await toast
+      .promise(list(nft.mintAddress.toString(), price), {
+        error: "There was a problem listing your NFT!",
+        success: "NFT listed successfully!",
+        loading: "Listing your NFT..",
+      })
+      .then(() => {
+        close();
+      });
   };
 
   if (!nft) return null;
