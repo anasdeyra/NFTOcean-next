@@ -66,7 +66,11 @@ function MyApp({ Component, pageProps }) {
       <SessionProvider>
         <ThemeContext.Provider value={{ DarkTheme, setDarkTheme }}>
           <WalletProvider autoConnect wallets={wallets}>
-            <ThirdwebProvider autoConnect network={DESIRED_NETWROK}>
+            <ThirdwebProvider
+              clientId={process.env.NEXT_PUBLIC_THIRDWEB_CLIENT_ID}
+              autoConnect
+              network={DESIRED_NETWROK}
+            >
               <MetaplexProvider>
                 <Layout>
                   <Component {...pageProps} />

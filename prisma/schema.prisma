@@ -11,7 +11,7 @@ datasource db {
 model Collection {
   address String @id
   name String
-  description String
+  description String @db.MediumText
   coverImage String
   img1 String
   img2 String

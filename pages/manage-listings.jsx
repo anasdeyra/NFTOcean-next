@@ -30,10 +30,10 @@ const ManageListings = () => {
     <>
       <HeaderTwo />
       <div className="author_profiler__wrapper bg-body-2 section_gap_y_bottom__1 pt-20">
-        <div className="container">
+        <div className="container ">
           <div className="row pt-40 gy-4 justify-center">
             <div className="col-lg-9">
-              <div className="nft_grid__header row mb-40">
+              <div className="nft_grid__header row mb-40 w-fit mx-auto">
                 <div className="col-lg-12">
                   <ul
                     className="nav nav-pills pills-default"

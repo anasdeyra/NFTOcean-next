@@ -9,6 +9,8 @@ import { useMetaplex } from "../../metaplex/useMetaplex";
 import { PublicKey } from "@metaplex-foundation/js";
 import axios from "axios";
 import { solToUsd } from "../../utils/solToUsd";
+import { useAuctionHouse } from "../../metaplex/useAuctionHouse";
+import { useSDK } from "@thirdweb-dev/react/solana";
 
 const NftDetail = () => {
   const [Bids, setBids] = useState([
@@ -80,6 +82,7 @@ const NftDetail = () => {
       .nfts()
       .findByMint({ mintAddress: new PublicKey(address) });
 
+    console.log({ uri: _nft.uri });
     const metadata = await axios.get(_nft.uri).then(({ data }) => data);
 
     const collection = await axios
@@ -108,9 +111,62 @@ const NftDetail = () => {
 
   console.log(nft);
 
+  const [owner, setOwner] = useState();
+
+  const sdk = useSDK();
+
+  async function getOwner() {
+    if (!sdk || !nft) return;
+    console.log(nft);
+    const collection = await sdk.getNFTCollection(
+      nft?.collection?.address?.toBase58()
+    );
+    const ownerAddress = await collection.ownerOf(nft?.address?.toBase58());
+    axios
+      .get(`/api/getUserByAddress?address=${ownerAddress}`)
+      .then(({ data }) => {
+        setOwner(data);
+      });
+  }
+
   const [listing, setListing] = useState();
 
-  // solToUsd(listing.price).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  const { getListings } = useAuctionHouse();
+
+  async function getListing() {
+    const listing = await getListings({ metadata: nft.metadataAddress });
+
+    if (!listing || listing.length === 0) return;
+
+    const mostRecent = listing.sort(
+      (a, b) => a.createdAt.toNumber() - b.createdAt.toNumber()
+    )[listing.length - 1];
+
+    console.log({ listing });
+    if (mostRecent.purchaseReceiptAddress) return;
+
+    setListing(mostRecent);
+  }
+
+  useEffect(() => {
+    if (!nft) return;
+    getListing();
+    getOwner();
+  }, [nft]);
+
+  const [usd, setUsd] = useState();
+
+  useEffect(() => {
+    if (!listing) return;
+    solToUsd(listing.price.basisPoints.toNumber() / 1000000000).then((d) => {
+      setUsd(
+        d.toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+        })
+      );
+    });
+  }, [listing]);
 
   if (isLoading)
     return (
@@ -224,34 +280,42 @@ const NftDetail = () => {
                 </li>
               </ul>
 
-              <div className="nd_disc__text">
-                <p>{nft?.metadata?.description}</p>
-              </div>
-              <div className="nd__status">
-                <div className="nft__price">
-                  <span>Current Price</span>
-                  <div className="d-flex align-items-center">
-                    <span className="eth__icon mt-1">
-                      <img
-                        src="/images/icons/sol.svg"
-                        alt=""
-                        className="max-w-4 max-h-4"
-                      />
-                    </span>
-                    <h4>
-                      2.40 SOL <span>/ $4769.88</span>
-                    </h4>
+              {nft?.metadata?.description &&
+                nft?.metadata?.description?.length > 0 && (
+                  <div className="nd_disc__text">
+                    <p>{nft?.metadata?.description}</p>
                   </div>
-                </div>
-              </div>
-              <div className="bid__btn pt-20">
-                <Link href="/">
-                  <a className="btn-rounded-v6 w-full max-w-full">Buy</a>
-                </Link>
-              </div>
+                )}
+              {listing && (
+                <>
+                  <div className="nd__status">
+                    <div className="nft__price">
+                      <span>Current Price</span>
+                      <div className="d-flex align-items-center">
+                        <span className="eth__icon mt-1">
+                          <img
+                            src="/images/icons/sol.svg"
+                            alt=""
+                            className="max-w-4 max-h-4"
+                          />
+                        </span>
+                        <h4>
+                          {listing?.price?.basisPoints?.toNumber() / 1000000000}{" "}
+                          SOL <span>/ {usd}</span>
+                        </h4>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="bid__btn pt-20">
+                    <Link href="/">
+                      <a className="btn-rounded-v6 w-full max-w-full">Buy</a>
+                    </Link>
+                  </div>
+                </>
+              )}
 
               <NftDetailStatus
-                owner={undefined}
+                owner={owner}
                 properties={nft.metadata.properties}
               />
 

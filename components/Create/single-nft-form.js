@@ -7,11 +7,14 @@ import NFTProperties from "../NFTProperties";
 import { FiPlus } from "react-icons/fi";
 import CollectionSelectInput from "../CollectionSelectInput";
 import axios from "axios";
-import { useWallet } from "@solana/wallet-adapter-react";
+import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { useSDK } from "@thirdweb-dev/react/solana";
+import { ThirdwebStorage, IpfsUploader } from "@thirdweb-dev/storage";
 import { toast } from "react-hot-toast";
 import { useRouter } from "next/router";
 import { useAuctionHouse } from "../../metaplex/useAuctionHouse";
+import { ThirdwebSDK } from "@thirdweb-dev/sdk/solana";
+import { storage } from "../../utils/ThirdwebStorage";
 
 const fileTypes = ["JPG", "PNG", "GIF", "AVIF", "WEBP"];
 
@@ -51,12 +54,17 @@ const SingleNftForm = ({ setPreview }) => {
     setValue("properties", p);
   }
 
-  const sdk = useSDK();
+  // const sdk = useSDK();
 
   const router = useRouter();
   const { list } = useAuctionHouse();
+  const { wallet, publicKey } = useWallet();
+  const { connection } = useConnection();
 
   const onSubmit = async (data) => {
+    const sdk = new ThirdwebSDK(connection, storage);
+    sdk.wallet.connect(wallet.adapter);
+
     const collection = await sdk.getNFTCollection(data.collectionAddress);
     const nftAddress = await toast.promise(
       collection.mint({
@@ -83,8 +91,6 @@ const SingleNftForm = ({ setPreview }) => {
   };
 
   const [userCollections, setUserCollections] = useState(null);
-
-  const { publicKey } = useWallet();
 
   useEffect(() => {
     if (!publicKey) return;

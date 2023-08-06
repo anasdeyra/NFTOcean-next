@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from "uuid";
 import DetailStatusItem from "./DetailStatusItem";
 import { useRef } from "react";
 
-const NftDetailStatus = ({ properties }) => {
+const NftDetailStatus = ({ properties, owner }) => {
   const btnRef = useRef(null);
   const boxRef = useRef(null);
 
@@ -44,21 +44,27 @@ const NftDetailStatus = ({ properties }) => {
           <div className="author">
             <div className="avater">
               <img
-                src="/images/nft/d-author.png"
+                src={owner?.image ?? "/images/nft/d-author.png"}
                 alt=""
-                className="author__img"
+                className="author__img rounded-full"
               />
               <img src="/images/icons/tick-blue.svg" alt="" className="tick" />
             </div>
-            <h6>Eric Widget</h6>
+            <h6>{owner?.name}</h6>
           </div>
 
-          <h5 className="author_dtitle mt-20">Properties</h5>
-          <div className="row gx-2 gy-2">
-            {properties.map((props, i) => (
-              <DetailStatusItem {...props} key={i} />
-            ))}
-          </div>
+          <h6 className="author_dtitle mt-20">Properties</h6>
+          {!properties?.map ? (
+            <h5 className="mx-auto w-fit text-[var(--text-4)] mt-4">
+              This NFT have no properties
+            </h5>
+          ) : (
+            <div className="row gx-2 gy-2">
+              {properties.map((props, i) => (
+                <DetailStatusItem {...props} key={i} />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>

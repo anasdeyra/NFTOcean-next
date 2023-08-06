@@ -18,6 +18,7 @@ const HomeTwo = () => {
       <HTCollections />
       <HTExplore />
       <HTSellers />
+      <HTDownloadSection />
       <FooterOne />
     </>
   );

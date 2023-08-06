@@ -9,6 +9,7 @@ import UserCollections from "../../components/User/UserCollections";
 import UserOwned from "../../components/User/UserOwned";
 import UserCreated from "../../components/User/UserCreated";
 import UserOnSale from "../../components/User/UserOnSale";
+import Link from "next/link";
 
 const getUser = async (address) =>
   await axios
@@ -122,40 +123,42 @@ const AuthorProfilePage = () => {
 
               {session.data?.user.email === user?.address && (
                 <div className="ap_header__right">
-                  <button className="info__btn">
-                    <svg
-                      width="19"
-                      height="4"
-                      viewBox="0 0 19 4"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M9.4375 2.875C9.95527 2.875 10.375 2.45527 10.375 1.9375C10.375 1.41973 9.95527 1 9.4375 1C8.91973 1 8.5 1.41973 8.5 1.9375C8.5 2.45527 8.91973 2.875 9.4375 2.875Z"
-                        fill="currentColor"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M16.4375 2.875C16.9553 2.875 17.375 2.45527 17.375 1.9375C17.375 1.41973 16.9553 1 16.4375 1C15.9197 1 15.5 1.41973 15.5 1.9375C15.5 2.45527 15.9197 2.875 16.4375 2.875Z"
-                        fill="currentColor"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M2.4375 2.875C2.95527 2.875 3.375 2.45527 3.375 1.9375C3.375 1.41973 2.95527 1 2.4375 1C1.91973 1 1.5 1.41973 1.5 1.9375C1.5 2.45527 1.91973 2.875 2.4375 2.875Z"
-                        fill="currentColor"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </button>
+                  <Link href={"/edit-profile"}>
+                    <a className="info__btn">
+                      <svg
+                        width="19"
+                        height="4"
+                        viewBox="0 0 19 4"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M9.4375 2.875C9.95527 2.875 10.375 2.45527 10.375 1.9375C10.375 1.41973 9.95527 1 9.4375 1C8.91973 1 8.5 1.41973 8.5 1.9375C8.5 2.45527 8.91973 2.875 9.4375 2.875Z"
+                          fill="currentColor"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <path
+                          d="M16.4375 2.875C16.9553 2.875 17.375 2.45527 17.375 1.9375C17.375 1.41973 16.9553 1 16.4375 1C15.9197 1 15.5 1.41973 15.5 1.9375C15.5 2.45527 15.9197 2.875 16.4375 2.875Z"
+                          fill="currentColor"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <path
+                          d="M2.4375 2.875C2.95527 2.875 3.375 2.45527 3.375 1.9375C3.375 1.41973 2.95527 1 2.4375 1C1.91973 1 1.5 1.41973 1.5 1.9375C1.5 2.45527 1.91973 2.875 2.4375 2.875Z"
+                          fill="currentColor"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </a>
+                  </Link>
                 </div>
               )}
             </div>

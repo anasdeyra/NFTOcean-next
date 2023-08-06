@@ -9,6 +9,9 @@ import { uploadFileToIPFS } from "../../metaplex/pinata";
 import { toast } from "react-hot-toast";
 import { useRouter } from "next/router";
 import { useSession } from "next-auth/react";
+import { useConnection, useWallet } from "@solana/wallet-adapter-react";
+import { storage } from "../../utils/ThirdwebStorage";
+import { ThirdwebSDK } from "@thirdweb-dev/sdk/solana";
 
 const fileTypes = ["JPG", "PNG", "GIF", "AVIF", "WEBP"];
 
@@ -34,11 +37,16 @@ const MultipleNftform = () => {
     },
   });
 
-  const sdk = useSDK();
+  // const sdk = useSDK();
+  const { wallet } = useWallet();
+  const { connection } = useConnection();
 
   const onSubmit = async (data) => {
     // upload image cover
     const ci = await uploadFileToIPFS(data.coverImage);
+
+    const sdk = new ThirdwebSDK(connection, storage);
+    sdk.wallet.connect(wallet.adapter);
 
     //creating the collection
     const address = await toast.promise(
@@ -435,7 +443,7 @@ const MultipleNftform = () => {
                             style={{ height: 54 }}
                           >
                             {CATEGORIES.map((category, i) => (
-                              <option key={i} value={category.toLowerCase()}>
+                              <option key={i} value={category}>
                                 {category}
                               </option>
                             ))}

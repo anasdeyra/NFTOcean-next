@@ -36,7 +36,7 @@ const CollectionGridItem = (props) => {
                   strokeWidth="1.2"
                 />
               </svg>
-              <span>{Math.floor(Math.random() * 400)}</span>
+              <span>366</span>
             </button>
           </div>
 

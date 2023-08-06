@@ -55,7 +55,11 @@ const AupSidebar = ({ user }) => {
         </div>
 
         <h3 className="author__name">{user.name}</h3>
-        <h6 className="author__username">@djmooney786</h6>
+        {(user?.twitter || user?.instagram) && (
+          <h6 className="author__username">
+            @{user?.twitter ?? user?.instagram}
+          </h6>
+        )}
 
         <ul className="author_social__links">
           {user?.twitter && (
