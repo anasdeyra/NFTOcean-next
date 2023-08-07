@@ -5,7 +5,7 @@ const AupGridItem = (props) => {
   return (
     <div className="col pt-lg-0 pt-3">
       <div className="auction_card_style__two">
-        <div className="auction_card__thumb border">
+        <div className="auction_card__thumb ">
           <Link href={`/nft/${props.nftAddress}`}>
             <a>
               <img

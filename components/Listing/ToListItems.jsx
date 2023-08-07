@@ -19,7 +19,7 @@ const Item = ({
   return (
     <div className="col pt-lg-0 pt-3">
       <div className="auction_card_style__two">
-        <div className="auction_card__thumb border">
+        <div className="auction_card__thumb">
           <img
             className="w-[276px] h-[250px] object-cover"
             src={image}

@@ -43,15 +43,12 @@ export default function UserOnSale({ user }) {
 
   if (!nfts || nfts.length === 0)
     return (
-      <h2
-        className="mx-auto w-fit tab-pane fade tb_grid_aut show active"
-        id="onSale"
-      >
+      <h2 className="mx-auto w-fit tab-pane fade tb_grid_aut show" id="onSale">
         User have 0 NFTs on Sale!
       </h2>
     );
   return (
-    <div className="tab-pane fade tb_grid_aut show active" id="onSale">
+    <div className="tab-pane fade tb_grid_aut show " id="onSale">
       <div className="row row-cols-lg-3 row-cols-sm-2 row-cols-1 gy-4">
         {nfts.map(({ asset, metadata, price }, i) => (
           <AupGridItem

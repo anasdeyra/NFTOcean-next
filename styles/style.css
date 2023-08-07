@@ -48,14 +48,75 @@ Last update : 04/07/2022
   --vietnom-pro: "Be Vietnam Pro", sans-serif;
 }
 
-* {
+.theme-dark-active {
   /*backgrounds color*/
   --sticky-bg: rgba(21, 21, 38, 0.5);
-  --bg-body: #151526;
+  --bg-body: black;
   --bg-body-2: linear-gradient(to right, #c55d00, #014923);
   --bg-body-3: hsl(240, 35%, 12%);
   --bg-2: rgba(255, 255, 255, 0.06);
-  --bg-3: #232333;
+  --bg-3: black;
+  --bg-4: rgba(255, 255, 255, 0.1);
+  --bg-5: rgba(255, 255, 255, 0.14);
+  --bg-6: #ffffff;
+  --bg-7: rgba(255, 255, 255, 0.1);
+  --bg-8: rgba(255, 255, 255, 0.05);
+  --bg-9: #ffffff;
+  --bg-10: rgba(255, 255, 255, 0.05);
+  --bg-11: rgba(255, 255, 255, 0.04);
+  --bg-12: rgba(255, 255, 255, 0.06);
+  --bg-13: rgba(255, 255, 255, 0.04);
+  --bg-14: rgba(255, 255, 255, 0.03);
+  --bg-15: rgba(255, 255, 255, 0.06);
+  --bg-16: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  --bg-17: rgba(255, 255, 255, 0.05);
+  --bg-18: rgba(255, 255, 255, 0.08);
+  --bg-19: rgba(255, 255, 255, 0.5);
+  --bg-20: linear-gradient(180deg, #232333 0%, #1e1e2f 100%);
+  --bg-21: #151526;
+  --bg-22: rgba(255, 255, 255, 0.06);
+  --bg-23: hsl(240, 35%, 12%);
+  --bg-24: linear-gradient(144.92deg, #181d27 13.22%, #252a35 85.66%);
+  /*texts color*/
+  --text-1: #d9d9e9;
+  --text-2: #ffffff;
+  --text-3: rgba(255, 255, 255, 0.6);
+  --text-4: rgba(255, 255, 255, 0.6);
+  --text-5: #ffffff;
+  --text-6: #c6c8cc;
+  --text-7: rgba(255, 255, 255, 0.9);
+  --text-8: #81878c;
+  --text-9: rgba(255, 255, 255, 0.7);
+  --text-10: #feda03;
+  --header-text-1: #fff;
+  --header-text-2: rgba(255, 255, 255, 0.9);
+  /*shadows*/
+  --shadow-1: 0px 2px 2px rgba(5, 5, 20, 0.4);
+  --shadow-2: 7px 7px 16px #0c1019, -4px -4px 8px rgba(76, 84, 98, 0.3),
+    inset 4px 4px 8px rgba(0, 0, 0, 0.35);
+  --shadow-3: 7px 7px 16px #0c1019, -4px -4px 8px rgba(76, 84, 98, 0.3),
+    inset 4px 4px 8px rgba(0, 0, 0, 0.35);
+  --border-1: rgba(255, 255, 255, 0.14);
+  --border-2: rgba(4, 18, 38, 0);
+  --border-3: rgba(254, 254, 254, 0.06);
+  --border-4: #1e1e2f;
+  --border-5: #c6c8cc;
+  --border-6: rgba(254, 218, 3, 0.2);
+  --border-7: #000000;
+  --border-8: #ffffff;
+}
+* {
+  /*backgrounds color*/
+  --sticky-bg: rgba(21, 21, 38, 0.5);
+  --bg-body: black;
+  --bg-body-2: linear-gradient(to right, #c55d00, #014923);
+  --bg-body-3: hsl(240, 35%, 12%);
+  --bg-2: rgba(255, 255, 255, 0.06);
+  --bg-3: black;
   --bg-4: rgba(255, 255, 255, 0.1);
   --bg-5: rgba(255, 255, 255, 0.14);
   --bg-6: #ffffff;
@@ -5816,8 +5877,7 @@ stats grid style end
   padding-bottom: 76px;
   background: url(/images/backgrounds/br-bg.svg),
     -webkit-gradient(linear, left top, right top, from(var(--bg-body-2)), to(var(--bg-body-2)));
-  background: url(/images/backgrounds/br-bg.svg),
-    linear-gradient(to right, var(--bg-body-2), var(--bg-body-2));
+  background: url(/images/backgrounds/br-bg.svg), var(--bg-body-2);
   background-repeat: no-repeat;
   background-size: cover;
 }

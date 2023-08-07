@@ -214,7 +214,11 @@ const NftDetail = () => {
                 <div className="nd__title">
                   <h3 className="nft__title flex items-center">
                     {nft.name}{" "}
-                    <span className="ml-2">{nft?.dbCollection?.category}</span>
+                    {nft?.dbCollection?.category && (
+                      <span className="ml-2">
+                        {nft?.dbCollection?.category}
+                      </span>
+                    )}
                   </h3>
                 </div>
                 <ul className="nd_header__actions">

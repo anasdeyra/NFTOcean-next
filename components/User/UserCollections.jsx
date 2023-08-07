@@ -27,10 +27,7 @@ export default function UserCollections({ user }) {
 
   if (collections.length === 0)
     return (
-      <h2
-        className="mx-auto w-fit tab-pane fade tb_grid_aut show active"
-        id="owned"
-      >
+      <h2 className="mx-auto w-fit tab-pane fade tb_grid_aut show" id="owned">
         This user have 0 collections!
       </h2>
     );
