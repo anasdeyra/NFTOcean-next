@@ -10,7 +10,7 @@ import UserMenu from "../../UserMenu";
 const LINKS = [
   {
     label: "Home",
-    link: "/home",
+    link: "/",
   },
   {
     label: "Explore",
