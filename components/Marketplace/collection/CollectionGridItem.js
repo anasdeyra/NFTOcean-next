@@ -43,7 +43,11 @@ const CollectionGridItem = (props) => {
           <div className="coll__bottom">
             <div className="author">
               <div className="avater">
-                <img className="rounded-full" src={props.pic} alt="" />
+                <img
+                  className="rounded-full object-cover"
+                  src={props.pic}
+                  alt=""
+                />
               </div>
               <Link href={`/user/${props.creatorAddress}`}>
                 <a>{props.author}</a>
