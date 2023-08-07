@@ -119,7 +119,7 @@ const HeaderTwo = () => {
               <div className="col-xl-4 col-2 col-lg-3 col-md-2 col-2 align-items-center d-flex order-0">
                 <div className="nav-logo logo-switch d-flex justify-content-between align-items-center">
                   <Link href="/">
-                    <a className="logo-text font-bold min-w-[112px] text-xl">
+                    <a className="text-white font-bold min-w-[112px] text-xl">
                       NFT Ireland
                     </a>
                   </Link>
@@ -161,7 +161,7 @@ const HeaderTwo = () => {
                 >
                   <div className="inner-logo d-xl-none text-center pt-4">
                     <Link href="/">
-                      <a className="logo-text font-bold min-w-[112px] text-xl">
+                      <a className="text-white font-bold min-w-[112px] text-xl">
                         NFT Ireland
                       </a>
                     </Link>
@@ -247,14 +247,6 @@ const HeaderTwo = () => {
                       ></path>
                     </svg>
                   </button>
-                  <label className="theme-switch-one style__two">
-                    <input
-                      type="checkbox"
-                      id="slider"
-                      className="slider-light check-status"
-                    />
-                    <span className="slider round" onClick={ToggleTheme}></span>
-                  </label>
 
                   <div className="d-flex align-items-center gap-4 ml-2">
                     <div className="mobile-menu d-flex ">

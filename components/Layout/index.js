@@ -21,11 +21,7 @@ const Layout = ({ children }) => {
         />
         <link rel="stylesheet" href="/fonts/loader.css" />
       </Head>
-      <main
-        className={`${DarkTheme ? "theme-dark-active" : "theme-light-active"}`}
-      >
-        {children}
-      </main>
+      <main className={`theme-dark-active`}>{children}</main>
     </>
   );
 };

@@ -10,13 +10,8 @@ const FooterTwo = () => {
             <div className="footer__about">
               <div className="footer__logo">
                 <Link href="/">
-                  <a className="for-dark">
-                    <img src={FooterConstant.LogoDark} alt="" />
-                  </a>
-                </Link>
-                <Link href="/">
-                  <a className="for-light">
-                    <img src={FooterConstant.LogoLight} alt="" />
+                  <a className="text-white font-bold min-w-[112px] text-xl">
+                    NFT Ireland
                   </a>
                 </Link>
               </div>

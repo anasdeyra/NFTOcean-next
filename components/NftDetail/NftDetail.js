@@ -131,7 +131,7 @@ const NftDetail = () => {
 
   const [listing, setListing] = useState();
 
-  const { getListings } = useAuctionHouse();
+  const { getListings, buyListing } = useAuctionHouse();
 
   async function getListing() {
     const listing = await getListings({ metadata: nft.metadataAddress });
@@ -307,9 +307,14 @@ const NftDetail = () => {
                     </div>
                   </div>
                   <div className="bid__btn pt-20">
-                    <Link href="/">
-                      <a className="btn-rounded-v6 w-full max-w-full">Buy</a>
-                    </Link>
+                    <a
+                      onClick={() => {
+                        buyListing(listing);
+                      }}
+                      className="btn-rounded-v6 w-full max-w-full cursor-pointer"
+                    >
+                      Buy
+                    </a>
                   </div>
                 </>
               )}

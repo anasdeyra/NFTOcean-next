@@ -36,7 +36,10 @@ export function useAuctionHouse() {
       .auctionHouse()
       .findListings({ auctionHouse, ...args });
 
-    const liveListings = lazyListings.filter(({ canceledAt }) => !canceledAt);
+    const liveListings = lazyListings.filter(
+      ({ canceledAt, purchaseReceiptAddress }) =>
+        !canceledAt && !purchaseReceiptAddress
+    );
 
     const loadedListings = await Promise.all(
       liveListings.map(
