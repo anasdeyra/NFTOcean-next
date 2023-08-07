@@ -16,24 +16,28 @@ const CreateNftPage = () => {
               <div className="create__content text-center px-xxl-5">
                 <h2 className="inner-p-title">Create Collectible</h2>
                 <p className="disc-text-2">
-                  Choose <span>“Single”</span> if you want your collectible to
-                  be one of a kind or <span>“Multiple”</span> if you want to
-                  sell one collectible multiple times.
+                  Choose <span>“Single NFT”</span> if you want your collectible
+                  to be one of a kind or <span>“NFT Collection”</span> if you
+                  want to create an NFT collection.
                 </p>
               </div>
               <div className="row gy-4 pt-40">
                 <div className="col-sm-6">
                   <div className="create_card__style">
                     <div className="create__thumb">
-                      <img src="/images/others/create_one.png" alt="" />
+                      <img
+                        className="w-[310px] h-[220px] object-cover"
+                        src="/images/c2.png"
+                        alt=""
+                      />
                     </div>
                     <div className="create__disc">
-                      <h5>Sell one time</h5>
+                      <h5>Single NFT</h5>
                       <p className="disc-text-2">
                         Your collectible want to be one of a kind
                       </p>
                       <Link href="/create-nft">
-                        <a className="create__btn">Connect NFT</a>
+                        <a className="create__btn">Create NFT</a>
                       </Link>
                     </div>
                   </div>
@@ -41,13 +45,15 @@ const CreateNftPage = () => {
                 <div className="col-sm-6">
                   <div className="create_card__style">
                     <div className="create__thumb">
-                      <img src="/images/others/create_two.png" alt="" />
+                      <img
+                        className="w-[310px] h-[220px] object-cover"
+                        src="/images/c1.png"
+                        alt=""
+                      />
                     </div>
                     <div className="create__disc">
-                      <h5>Sell multiple time</h5>
-                      <p className="disc-text-2">
-                        Your collectible want to be one of a kind
-                      </p>
+                      <h5>NFT Collection</h5>
+                      <p className="disc-text-2">Your amazing NFT collection</p>
                       <Link href="/create-collection">
                         <a className="create__btn">Create Collection</a>
                       </Link>

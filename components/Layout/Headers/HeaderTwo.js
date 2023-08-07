@@ -7,6 +7,36 @@ import WalletButton from "../../ConnectWallet/WalletButton";
 import { useSession } from "next-auth/react";
 import UserMenu from "../../UserMenu";
 
+const LINKS = [
+  {
+    label: "Home",
+    link: "/home",
+  },
+  {
+    label: "Explore",
+    links: [
+      { label: "Marketplace", link: "/marketplace" },
+      { label: "Collection", link: "/collection" },
+    ],
+  },
+  {
+    label: "Create",
+    links: [
+      { label: "Create", link: "/create" },
+      { label: "Create NFT", link: "/create-nft" },
+      { label: "Create Collection", link: "/create-collection" },
+    ],
+  },
+  {
+    label: "Blog",
+    link: "/blog",
+  },
+  {
+    label: "Contact",
+    link: "/contact",
+  },
+];
+
 const HeaderTwo = () => {
   const { DarkTheme, setDarkTheme } = useContext(ThemeContext);
   const [MobileMenu, setMobilemenu] = useState(false);
@@ -137,173 +167,37 @@ const HeaderTwo = () => {
                     </Link>
                   </div>
                   <ul>
-                    <li className="has-child-menu">
-                      <a>Home</a>
-                      <i className="fl flaticon-plus" onClick={ToggleSubMenu}>
-                        +
-                      </i>
-                      <ul
-                        className="sub-menu sub_menu_show"
-                        data-height="120px"
-                      >
-                        <li>
-                          <Link href="/">
-                            <a>Home Style - 01</a>
+                    {LINKS.map(({ label, links, link }, i) =>
+                      link ? (
+                        <li key={i}>
+                          <Link href={link}>
+                            <a>{label}</a>
                           </Link>
                         </li>
-                        <li>
-                          <Link href="/home-2">
-                            <a>Home Style - 02</a>
-                          </Link>
+                      ) : (
+                        <li key={i} className="has-child-menu">
+                          <a>{label}</a>
+                          <i
+                            className="fl flaticon-plus"
+                            onClick={ToggleSubMenu}
+                          >
+                            +
+                          </i>
+                          <ul
+                            className="sub-menu sub_menu_show"
+                            data-height="80px"
+                          >
+                            {links.map((l, j) => (
+                              <li key={j}>
+                                <Link href={l.link}>
+                                  <a>{l.label}</a>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
                         </li>
-                        <li>
-                          <Link href="/home-3">
-                            <a>Home Style - 03</a>
-                          </Link>
-                        </li>
-                      </ul>
-                    </li>
-                    <li className="has-child-menu">
-                      <a>Explore</a>
-                      <i className="fl flaticon-plus" onClick={ToggleSubMenu}>
-                        +
-                      </i>
-                      <ul
-                        className="sub-menu sub_menu_show"
-                        data-height="150px"
-                      >
-                        <li>
-                          <Link href="/marketplace-1">
-                            <a>Marketplace - 1</a>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/marketplace-2">
-                            <a>Marketplace - 2</a>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/live-auction">
-                            <a>Live Auction</a>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/collection">
-                            <a>Collection</a>
-                          </Link>
-                        </li>
-                      </ul>
-                    </li>
-                    <li className="has-child-menu">
-                      <a>Pages</a>
-                      <i className="fl flaticon-plus" onClick={ToggleSubMenu}>
-                        +
-                      </i>
-                      <ul
-                        className="sub-menu sub_menu_show"
-                        data-height="330px"
-                      >
-                        <li>
-                          <Link href="/about">
-                            <a>About</a>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/live-auction">
-                            <a>Live Auction</a>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/collection">
-                            <a>Collection</a>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/activity">
-                            <a>Activity</a>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/connect-wallet">
-                            <a>Connect Wallet</a>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/nft-detail">
-                            <a>NFT Details</a>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/author-profile">
-                            <a>Author Profile</a>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/login">
-                            <a>Login</a>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/register">
-                            <a>Register</a>
-                          </Link>
-                        </li>
-                      </ul>
-                    </li>
-                    <li className="has-child-menu">
-                      <a>Create</a>
-                      <i className="fl flaticon-plus" onClick={ToggleSubMenu}>
-                        +
-                      </i>
-                      <ul
-                        className="sub-menu sub_menu_show"
-                        data-height="150px"
-                      >
-                        <li>
-                          <Link href="/create">
-                            <a>Create</a>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/create-nft">
-                            <a>Create NFT</a>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/create-collection">
-                            <a>Create Collection</a>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/creators">
-                            <a>Creators</a>
-                          </Link>
-                        </li>
-                      </ul>
-                    </li>
-                    <li className="has-child-menu">
-                      <a>Blog</a>
-                      <i className="fl flaticon-plus" onClick={ToggleSubMenu}>
-                        +
-                      </i>
-                      <ul className="sub-menu sub_menu_show" data-height="80px">
-                        <li>
-                          <Link href="/blog">
-                            <a>Blog Grid</a>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link href="/blog-details">
-                            <a>Blog Details</a>
-                          </Link>
-                        </li>
-                      </ul>
-                    </li>
-                    <li>
-                      <Link href="/contact">
-                        <a>Contact</a>
-                      </Link>
-                    </li>
+                      )
+                    )}
                   </ul>
 
                   <div className="d-xl-none d-inline-flex flex-column gap-3 px-3 mt-4">

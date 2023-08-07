@@ -4,7 +4,7 @@ const CollectionGridItem = (props) => {
   return (
     <div className="col pt-3 pt-lg-0">
       <div className="collection_card_style__three">
-        <Link href="/nft-detail">
+        <Link href={`/collection/${props.address}`}>
           <div className="thumb__group" style={{ cursor: "pointer" }}>
             <div className="coll coll-one">
               <img src={props.coverImage} alt="" />
@@ -18,7 +18,7 @@ const CollectionGridItem = (props) => {
         <div className="coll__disc">
           <div className="coll__title">
             <h5>
-              <Link href="/nft-detail">
+              <Link href={`/collection/${props.address}`}>
                 <a>{props.title}</a>
               </Link>
             </h5>
@@ -45,7 +45,7 @@ const CollectionGridItem = (props) => {
               <div className="avater">
                 <img className="rounded-full" src={props.pic} alt="" />
               </div>
-              <Link href="/author-profile">
+              <Link href={`/user/${props.creatorAddress}`}>
                 <a>{props.author}</a>
               </Link>
             </div>

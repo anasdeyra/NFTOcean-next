@@ -4,15 +4,59 @@ import FooterOne from "../components/Layout/Footers/FooterOne";
 import MarketplaceTwoHeader from "../components/Marketplace/MarketplaceTwo/MPTTwoHeader";
 import MPTGridItem from "../components/Marketplace/MarketplaceTwo/MPTGridItem";
 import { useAuctionHouse } from "../metaplex/useAuctionHouse";
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
+import axios from "axios";
+import AuctionItem from "../components/HomeTwo/Auction/AutctionItem";
+import Loader from "../components/Loader";
 
 const MarketplaceTwo = () => {
   const { getListings } = useAuctionHouse();
+  const [isLoading, setIsLoading] = useState(true);
+  const [nfts, setNfts] = useState();
+
+  const getMarketplaceNfts = useCallback(async () => {
+    setIsLoading(true);
+    const data = await getListings();
+    return await Promise.all(
+      data
+        .filter(({ asset }) => !asset.collectionDetails) //remove collections from the return
+        .map(async (n) => {
+          const collection = await axios
+            .get(
+              `/api/getCollectionByAddress?address=${n.asset.collection.address.toBase58()}`
+            )
+            .then(({ data }) => data);
+          let user;
+          if (collection) user = collection.creator;
+          else {
+            user = await axios
+              .get(
+                `/api/getUserByAddress?address=${n.asset.creators[0].address.toBase58()}`
+              )
+              .then(({ data: u }) => u);
+          }
+          return await axios.get(n.asset.uri).then(({ data }) => ({
+            ...n,
+            metadata: data,
+            user,
+            dbCollection: collection,
+          }));
+        })
+    );
+  });
+
   useEffect(() => {
-    getListings().then((e) => {
-      console.log(e);
-    });
+    setIsLoading(true);
+    getMarketplaceNfts()
+      .then((d) => {
+        setNfts(d);
+        console.log(d);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
   }, []);
+
   return (
     <>
       <HeaderTwo />
@@ -21,14 +65,26 @@ const MarketplaceTwo = () => {
         <div className="container">
           <MarketplaceTwoHeader />
 
-          <div className="row row-cols-lg-4 row-cols-sm-2 row-cols-1 pt-40">
-            <MPTGridItem
-              image="/images/nft/auction-one.png"
-              author="Desmond Eagle"
-              title="Abstract Painting"
-              price="0.01 ETH"
-            />
-          </div>
+          {isLoading && (
+            <div className="w-fit mx-auto py-12">
+              <Loader size={48} />
+            </div>
+          )}
+
+          {!isLoading && nfts && (
+            <div className="row row-cols-lg-4 row-cols-sm-2 row-cols-1 pt-40">
+              {nfts.map((nft, i) => (
+                <AuctionItem
+                  key={i}
+                  user={nft.user}
+                  title={nft.metadata.name}
+                  image={nft.metadata.image}
+                  price={nft.price.basisPoints.toNumber() / 1000000000}
+                  nftAddress={nft.asset.mint.address.toBase58()}
+                />
+              ))}
+            </div>
+          )}
 
           <div className="more-load-wrap text-center mt-50">
             <a className="load-more-btn varient-2">
