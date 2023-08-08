@@ -115,7 +115,7 @@ const AuthorProfilePage = () => {
             <div className="ap__header d-flex align-items-center justify-content-between flex-wrap gap-3">
               <div className="author_image">
                 <img
-                  className="rounded-full bg-white"
+                  className="rounded-full bg-white object-cover"
                   src={user?.image ?? "/images/nft/author__xxl.png"}
                   alt=""
                 />

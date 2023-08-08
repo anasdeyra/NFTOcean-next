@@ -35,7 +35,7 @@ export default function UserCollections({ user }) {
   return (
     <div className="tab-pane fade tb_grid_aut" id="collections">
       <div className="row row-cols-lg-3 row-cols-sm-2 row-cols-1 gy-4">
-        {collections.map(({ coverImage, img1, img2, name }, i) => (
+        {collections.map(({ coverImage, img1, img2, name, address }, i) => (
           <CollectionGridItem
             key={i}
             title={name}
@@ -44,6 +44,7 @@ export default function UserCollections({ user }) {
             img1={img1}
             img2={img2}
             author={user.name}
+            address={address}
           />
         ))}
       </div>

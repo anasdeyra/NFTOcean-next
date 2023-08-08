@@ -119,8 +119,10 @@ export default function EditProfile() {
     <>
       <HeaderTwo />
       {(status === "loading" || pageIsLoading) && (
-        <div className="py-16 bg-transparent w-fit mx-auto">
-          <Loader size={48} />
+        <div className="bg-body-2">
+          <div className="py-64 w-fit mx-auto">
+            <Loader size={96} />
+          </div>
         </div>
       )}
 

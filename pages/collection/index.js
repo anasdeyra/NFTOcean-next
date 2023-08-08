@@ -1,11 +1,11 @@
-import HeaderTwo from "../components/Layout/Headers/HeaderTwo";
-import BreadCrumbOne from "../components/Global/BreadCrumbOne";
-import FooterOne from "../components/Layout/Footers/FooterOne";
-import CollectionGridItem from "../components/Marketplace/collection/CollectionGridItem";
+import HeaderTwo from "../../components/Layout/Headers/HeaderTwo";
+import BreadCrumbOne from "../../components/Global/BreadCrumbOne";
+import FooterOne from "../../components/Layout/Footers/FooterOne";
+import CollectionGridItem from "../../components/Marketplace/collection/CollectionGridItem";
 import { useEffect, useState } from "react";
 import axios from "axios";
-import Loader from "../components/Loader";
-import CollectionHeader from "../components/Marketplace/MarketplaceTwo/CollectionHeader";
+import Loader from "../../components/Loader";
+import CollectionHeader from "../../components/Marketplace/MarketplaceTwo/CollectionHeader";
 
 const getCollections = async () => {
   return axios.get("/api/getAllCollections").then(({ data }) => data);
