@@ -61,10 +61,11 @@ export default function OnSaleList({ collection }) {
             key={i}
             nftAddress={asset.mint.address.toString()}
             image={metadata.image}
-            username={collection.name}
+            username={collection.creator.name}
             title={asset.name}
-            userAddress={collection.address}
+            userAddress={collection.creator.address}
             price={price.basisPoints.toNumber() / 1000000000}
+            verified
           />
         ))}
       </div>
