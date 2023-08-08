@@ -1,13 +1,10 @@
 import HeaderTwo from "../components/Layout/Headers/HeaderTwo";
 import BreadCrumbOne from "../components/Global/BreadCrumbOne";
 import FooterOne from "../components/Layout/Footers/FooterOne";
-import MPOHeader from "../components/Marketplace/MarketpaceOne/MPOHeader";
-import MPOSidebar from "../components/Marketplace/MarketpaceOne/MPOSidebar";
 import CollectionGridItem from "../components/Marketplace/collection/CollectionGridItem";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Loader from "../components/Loader";
-import MarketplaceTwoHeader from "../components/Marketplace/MarketplaceTwo/MPTTwoHeader";
 import CollectionHeader from "../components/Marketplace/MarketplaceTwo/CollectionHeader";
 
 const getCollections = async () => {
