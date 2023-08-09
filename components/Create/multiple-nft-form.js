@@ -2,7 +2,6 @@ import CollectionGridItem from "../Marketplace/collection/CollectionGridItem";
 import { CATEGORIES } from "../../constant/const";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useSDK } from "@thirdweb-dev/react/solana";
 import { FileUploader } from "react-drag-drop-files";
 import axios from "axios";
 import { uploadFileToIPFS } from "../../metaplex/pinata";
@@ -24,7 +23,6 @@ const MultipleNftform = () => {
     setValue,
     watch,
     formState: { isSubmitting },
-    getValues,
   } = useForm({
     defaultValues: {
       name: "",
@@ -42,6 +40,8 @@ const MultipleNftform = () => {
   const { connection } = useConnection();
 
   const onSubmit = async (data) => {
+    if (!(data.coverImage && data.img1 && data.img2))
+      return toast.error("you need to add images!");
     // upload image cover
     const ci = await uploadFileToIPFS(data.coverImage);
 
@@ -400,6 +400,7 @@ const MultipleNftform = () => {
                   <div className="custom_input__style pt-4">
                     <label htmlFor="product__name">Collection Name</label>
                     <input
+                      required
                       {...register("name")}
                       type="text"
                       id="product__name"
@@ -411,6 +412,7 @@ const MultipleNftform = () => {
                       Description (optional)
                     </label>
                     <textarea
+                      required
                       rows={4}
                       style={{ resize: "none" }}
                       {...register("description")}
@@ -425,6 +427,7 @@ const MultipleNftform = () => {
                       <div className="custom_input__style">
                         <label htmlFor="product__price">ROYALTIES %</label>
                         <input
+                          required
                           {...register("fee", { valueAsNumber: true })}
                           type="number"
                           id="product__price"
@@ -438,6 +441,7 @@ const MultipleNftform = () => {
                         <div className="select_style__one varient-2">
                           <label>CATEGORY</label>
                           <select
+                            required
                             {...register("category")}
                             className="select__nice"
                             style={{ height: 54 }}

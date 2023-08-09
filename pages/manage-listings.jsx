@@ -3,6 +3,7 @@ import FooterOne from "../components/Layout/Footers/FooterOne";
 import { useState } from "react";
 import ToListItems from "../components/Listing/ToListItems";
 import ListedItems from "../components/Listing/ListedItems";
+import requireAuth from "../middlewares/authMiddleware";
 
 const ManageListings = () => {
   const [Tab, setTab] = useState("owned");
@@ -109,4 +110,4 @@ const ManageListings = () => {
     </>
   );
 };
-export default ManageListings;
+export default requireAuth(ManageListings);

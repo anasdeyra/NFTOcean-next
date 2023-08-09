@@ -58,8 +58,9 @@ export default function WalletButton() {
     return (
       <button
         onClick={() => {
-          signOut();
-          wallet.disconnect();
+          wallet.disconnect().finally(() => {
+            signOut();
+          });
         }}
         style={{ border: "none" }}
         className="btn-pill-v1"

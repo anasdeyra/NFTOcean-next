@@ -4,6 +4,7 @@ import FooterOne from "../components/Layout/Footers/FooterOne";
 import SingleNftForm from "../components/Create/single-nft-form";
 import { useState } from "react";
 import { useSession } from "next-auth/react";
+import requireAuth from "../middlewares/authMiddleware";
 
 const CreateSingleNft = () => {
   const [preview, setPreview] = useState({
@@ -88,4 +89,4 @@ const CreateSingleNft = () => {
     </>
   );
 };
-export default CreateSingleNft;
+export default requireAuth(CreateSingleNft);

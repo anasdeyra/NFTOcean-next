@@ -62,6 +62,9 @@ const SingleNftForm = ({ setPreview }) => {
   const { connection } = useConnection();
 
   const onSubmit = async (data) => {
+    if (!watch("image")) return toast.error("You need to add an Image!");
+    if (!watch("collectionAddress"))
+      return toast.error("no collection is selected!");
     const sdk = new ThirdwebSDK(connection, storage);
     sdk.wallet.connect(wallet.adapter);
 

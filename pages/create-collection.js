@@ -3,6 +3,7 @@ import HeaderTwo from "../components/Layout/Headers/HeaderTwo";
 import FooterOne from "../components/Layout/Footers/FooterOne";
 import Link from "next/link";
 import MultipleNftform from "../components/Create/multiple-nft-form";
+import requireAuth from "../middlewares/authMiddleware";
 
 const CreateMultipleNft = () => {
   return (
@@ -14,4 +15,4 @@ const CreateMultipleNft = () => {
     </>
   );
 };
-export default CreateMultipleNft;
+export default requireAuth(CreateMultipleNft);

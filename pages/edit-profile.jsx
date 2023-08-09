@@ -9,8 +9,9 @@ import axios from "axios";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/router";
 import { uploadFileToIPFS } from "../metaplex/pinata";
+import requireAuth from "../middlewares/authMiddleware";
 
-export default function EditProfile() {
+function EditProfile() {
   const { status, data } = useSession();
   const [profilePhoto, setProfilePhoto] = useState();
   const [coverePhoto, setCoverePhoto] = useState();
@@ -320,3 +321,5 @@ export default function EditProfile() {
     </>
   );
 }
+
+export default requireAuth(EditProfile);
