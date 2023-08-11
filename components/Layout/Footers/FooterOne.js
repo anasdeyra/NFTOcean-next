@@ -1,7 +1,9 @@
 import Link from "next/link";
 import FooterConstant from "../../../constant/Footer/FooterConstant";
+import { useWallet } from "@solana/wallet-adapter-react";
 
 const FooterOne = (props) => {
+  const { publicKey } = useWallet();
   return (
     <div
       className={`footer_style__one ${
@@ -51,26 +53,19 @@ const FooterOne = (props) => {
               <h6 className="footer_widget__title">Market place</h6>
 
               <ul className="footer_widget__links">
+                {publicKey && (
+                  <li>
+                    <Link href={`/user/${publicKey.toBase58()}`}>
+                      <a>Profile</a>
+                    </Link>
+                  </li>
+                )}
                 <li>
-                  <Link href="/author-profile">
-                    <a>Profile</a>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/marketplace-1">
+                  <Link href="/marketplace">
                     <a>Marketplace</a>
                   </Link>
                 </li>
-                <li>
-                  <Link href="/creators">
-                    <a>Creators</a>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/activity">
-                    <a>Activity</a>
-                  </Link>
-                </li>
+
                 <li>
                   <Link href="/collection">
                     <a>Colletctions</a>
@@ -85,11 +80,6 @@ const FooterOne = (props) => {
 
               <ul className="footer_widget__links">
                 <li>
-                  <Link href="/create-single-nft">
-                    <a>Upload</a>
-                  </Link>
-                </li>
-                <li>
                   <Link href="/connect-wallet">
                     <a>Connect wallet</a>
                   </Link>
@@ -99,11 +89,7 @@ const FooterOne = (props) => {
                     <a>Our blog </a>
                   </Link>
                 </li>
-                <li>
-                  <Link href="/nft-detail">
-                    <a>Item details</a>
-                  </Link>
-                </li>
+
                 <li>
                   <Link href="/contact">
                     <a>Contact us</a>
