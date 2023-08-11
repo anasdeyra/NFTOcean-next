@@ -207,7 +207,7 @@ const SingleNftForm = ({ setPreview }) => {
           />
         </div>
         <div className="custom_input__style pt-20">
-          <label htmlFor="product__disc">Description (optional)</label>
+          <label htmlFor="product__disc">Description</label>
           <textarea
             {...register("description")}
             rows={4}

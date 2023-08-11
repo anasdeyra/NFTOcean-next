@@ -408,9 +408,7 @@ const MultipleNftform = () => {
                     />
                   </div>
                   <div className="custom_input__style pt-20">
-                    <label htmlFor="product__disc">
-                      Description (optional)
-                    </label>
+                    <label htmlFor="product__disc">Description</label>
                     <textarea
                       required
                       rows={4}
