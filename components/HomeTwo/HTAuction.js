@@ -11,6 +11,7 @@ const HTAuction = () => {
 
   const getNfts = async () => {
     const data = await getListings();
+    console.log({ data });
 
     return await Promise.all(
       data
